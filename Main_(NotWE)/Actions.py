@@ -10,20 +10,21 @@ import docx
 import json
 from pathlib import Path
 
-SETTINGS_FILE =Path(__file__).resolve().parent.parent/".vscode"/"settings.json"
-
 text_guest = ""
 text_member = ""
 
+SETTINGS_FILE = "settings.json"
 
 def load_settings():
     if os.path.exists(SETTINGS_FILE):
         with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     else:
+
         messagebox.showwarning("Внимание","Не найден файл settings.json")
         return {"email": "", "app_password": ""}
     
+
 
 
 def send_emails(window):
@@ -40,6 +41,7 @@ def send_emails(window):
 
     all_items_members = tree_of_members.get_children()
     all_items_guests = tree_of_guest.get_children()
+
 
     all_errors = []    
 
@@ -71,6 +73,35 @@ def send_emails(window):
         user_name = values[0]
         user_email = values[1]
 
+    if not all_items_members:
+        messagebox.showwarning("Внимание", "Список участникоы пуст!")
+        return
+    elif not all_items_guests:
+        messagebox.showwarning("Внимание", "Список гостей пуст!")
+        return
+    elif not all_items_guests and not all_items_members:
+        messagebox.showwarning("Внимание", "Все списки гостей и участников пустые. Ты тупой?")
+        return
+
+    sent_count = 0
+
+    all_items = []
+
+    for item in all_items_members:
+        all_items.append((item,"member",tree_of_members))
+    for item in all_items_guests:
+            all_items.append((item,"guest",tree_of_guest))
+
+
+    for item,role,tree in all_items:
+        values = tree.item(item, "values")
+        if len(values)<3:
+            continue
+
+
+        user_name = values[1]
+        user_email = values[2]
+
         if role == "member":
             current_text = text_member
             sub_prex = "участник"
@@ -78,14 +109,15 @@ def send_emails(window):
             current_text = text_guest
             sub_prex = "гость"
 
-
         # print(f"Отправка на {user_email}: Hello, {user_name}!")
+
 
         settings = load_settings()
 
         SENDER = settings["email"]
         PASSWORD = settings["app_password"]  
         RECIPIENT = user_email
+
 
         # custom_text = current_text.format(
         #     username = user_name,
@@ -107,7 +139,6 @@ def send_emails(window):
 
         msg = EmailMessage()
         msg["Subject"] = f" Приглашение на мероприятие {entry_name.get()}"
-        # print(entry_name.get())
         msg["From"] = SENDER
         msg["To"] = RECIPIENT
 
@@ -134,8 +165,6 @@ def send_emails(window):
         if answer:
             print(all_errors)
         
-
-    # ОКНО УВЕДОМЛЕНИЯ (Вынесено из цикла наружу)
     if sent_count > 0:
         messagebox.showinfo(
             "Рассылка завершена",
