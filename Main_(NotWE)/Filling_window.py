@@ -1,6 +1,4 @@
 import customtkinter as ctk
-
-
 class Enter_win(ctk.CTkToplevel):
     #,clicked_id
     #,on_save=None

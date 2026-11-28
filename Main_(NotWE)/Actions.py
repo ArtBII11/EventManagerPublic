@@ -13,8 +13,7 @@ from pathlib import Path
 text_guest = ""
 text_member = ""
 
-SETTINGS_FILE = "settings.json"
-
+SETTINGS_FILE =Path(__file__).resolve().parent.parent/".vscode"/"settings.json"
 def load_settings():
     if os.path.exists(SETTINGS_FILE):
         with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
@@ -95,12 +94,12 @@ def send_emails(window):
 
     for item,role,tree in all_items:
         values = tree.item(item, "values")
-        if len(values)<3:
+        if len(values)<2:
             continue
 
 
-        user_name = values[1]
-        user_email = values[2]
+        user_name = values[0]
+        user_email = values[1]
 
         if role == "member":
             current_text = text_member
@@ -109,7 +108,6 @@ def send_emails(window):
             current_text = text_guest
             sub_prex = "гость"
 
-        # print(f"Отправка на {user_email}: Hello, {user_name}!")
 
 
         settings = load_settings()
