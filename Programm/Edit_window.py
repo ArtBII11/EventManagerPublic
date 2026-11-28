@@ -35,14 +35,14 @@ class Edit_window_class(ctk.CTkToplevel):
         self.frame_g_m.grid_columnconfigure(2, weight=0) 
         self.frame_g_m.grid_columnconfigure(0, weight=0)    
 
-        self.tree_of_members = Table(self.frame_g_m,("name", "email","role"),("Имя","Email","Роль"),(140,160,80),CSV_FILE_MEMBERS,"Список участников")
-        self.tree_of_guests = Table(self.frame_g_m,("name", "email"),("Имя","Email"),(180,200),CSV_FILE_GUESTS,"Список гостей")
+        self.tree_of_members = Table(self.frame_g_m,("name", "email","role"),("Имя","Email","Роль"),(140,160,80),CSV_FILE_MEMBERS,"Список участников",self.fill_rows)
+        self.tree_of_guests = Table(self.frame_g_m,("name", "email"),("Имя","Email"),(180,200),CSV_FILE_GUESTS,"Список гостей",self.fill_rows)
 
 
         self.tree_of_guests.grid(column=1,row=0,padx=10,pady=5,ipadx=40,sticky="nsew")
         self.tree_of_members.grid(column=1,row=1,padx=10,pady=5,sticky="nsew")
-        self.tree_of_guests.TreeviewSelect(self.fill_rows)
-        self.tree_of_members.TreeviewSelect(self.fill_rows)
+        self.tree_of_guests.TreeviewSelect(lambda event: self.fill_rows(None,event))
+        self.tree_of_members.TreeviewSelect(lambda event: self.fill_rows(None,event))
 
         self.frame_of_attach = ctk.CTkFrame(self)
         self.frame_of_attach.grid(column=0,row=3)
@@ -97,7 +97,7 @@ class Edit_window_class(ctk.CTkToplevel):
                                      self.fill_rows)
         
         self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")
-        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(event))
+        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(None,event))
 
         self.ProgressBar_budget= ctk.CTkProgressBar(self.frame_budget_all)
         self.ProgressBar_budget.grid(row=1,column=0,columnspan=3,sticky="ew",ipady=5,padx=2,pady=5)
@@ -118,16 +118,21 @@ class Edit_window_class(ctk.CTkToplevel):
 
         
 
-    def fill_rows(self,event=None):
+    def fill_rows(self,tree_class=None,event=None):
             if event == None:
                 print("Нет Event")
-                headers = self.headers 
+                tree = tree_class.tree
+                print(tree)
+                columns = tree["columns"]
+
+                headers = [tree.heading(col, "text") for col in columns]
+
                 row_values = None
                 win = Enter_win(self,headers,row_values)
                 self.wait_window(win)
 
                 if win.result:
-                    self.create_row(win.result) # <--- СОХРАНЯЕМ!
+                    tree_class.create_row(win.result) # <--- СОХРАНЯЕМ!
                 return
 
 
