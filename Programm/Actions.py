@@ -79,7 +79,7 @@ def send_emails(window):
         messagebox.showwarning("Внимание", "Список гостей пуст!")
         return
     elif not all_items_guests and not all_items_members:
-        messagebox.showwarning("Внимание", "Все списки гостей и участников пустые. Ты тупой?")
+        messagebox.showwarning("Внимание", "Все списки гостей и участников пустые.")
         return
 
     sent_count = 0
