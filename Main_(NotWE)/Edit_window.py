@@ -10,10 +10,11 @@ from tkinter import messagebox
 
 from tkinter import filedialog
 import os
-import docx
+
 from Table_class import Table
 from pathlib import Path
 from Filling_window import Enter_win
+from Actions import *
 
 # CSV_FILE_MEETTINGS = r"D:\EM\pythonEventManager\Data\мeetings.csv"
 # CSV_FILE_MEETTINGS = Path(__file__).resolve().parent.parent / "Data" / "meetings.csv"
@@ -54,15 +55,15 @@ class Edit_window(ctk.CTkToplevel):
         self.frame_of_attach.grid(column=0,row=3)
 
         self.btn_send = ctk.CTkButton(
-            self, text="Разослать всем пользователям", command=self.send_emails,font=("Arial", 12, "bold"))
+            self, text="Разослать всем пользователям", command=send_emails,font=("Arial", 12, "bold"))
 
         self.btn_send.grid(column=2, row=4, pady=15, ipady=10)
 
 
-        self.btn_attach_member = ctk.CTkButton(self.frame_of_attach,text="Прикрепить шаблон участника",command=lambda:self.attach_file_doc("member"),font=("Arial", 12, "bold"))
+        self.btn_attach_member = ctk.CTkButton(self.frame_of_attach,text="Прикрепить шаблон участника",command=lambda:attach_file_doc("member"),font=("Arial", 12, "bold"))
         self.btn_attach_member.grid(column=0, row=0, pady=15,padx=5, ipady=10)
 
-        self.btn_attach_guest = ctk.CTkButton(self.frame_of_attach,text="Прикрепить шаблон гостя",command=lambda:self.attach_file_doc("guest"),font=("Arial", 12, "bold"))
+        self.btn_attach_guest = ctk.CTkButton(self.frame_of_attach,text="Прикрепить шаблон гостя",command=lambda:attach_file_doc("guest"),font=("Arial", 12, "bold"))
         self.btn_attach_guest.grid(column=1, row=0, pady=15,padx=5, ipady=10)
 
 
@@ -126,6 +127,7 @@ class Edit_window(ctk.CTkToplevel):
 
     def fill_rows(self,event=None):
             if event == None:
+                print("Нет Event")
                 headers = self.headers 
                 row_values = None
                 win = Enter_win(self,headers,row_values)
@@ -137,7 +139,7 @@ class Edit_window(ctk.CTkToplevel):
 
 
             else:  
-            
+                print("Есть Event")
                 tree_w = event.widget
                 selected = tree_w.selection()
                 if selected:
@@ -212,9 +214,6 @@ class Edit_window(ctk.CTkToplevel):
     #         writer.writerows(test_data)
 
     def add_table(self,var): # <-- Функция находится в доработке
-        pass
-
-    def send_emails(self): # <-- Функция находится в доработке
         pass
 
     def enter_function_input(self,event): # <-- Функция находится в доработке

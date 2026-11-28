@@ -14,6 +14,7 @@ from pathlib import Path
 
 from Edit_window import *
 
+
 CSV_FILE_MEETTINGS = Path(__file__).resolve().parent.parent / "Data" / "meetings.csv"
 
 root = ctk.CTk()
