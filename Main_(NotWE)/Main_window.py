@@ -9,7 +9,7 @@ from tkinter import ttk
 import customtkinter as ctk
 from Table_class import Table
 
-from Edit_window import Edit_window
+from Edit_window import Edit_window_class
 from pathlib import Path
 
 from Edit_window import *
@@ -27,7 +27,7 @@ root.grid_columnconfigure(2, weight=0)
 root.grid_rowconfigure(1,weight=1)
 
 def clicked(*args):
-    Edit_window(root)
+    Edit_window_class(root)
 
 tree_of_meetings = Table(root,("name_of_meet", "date", "time"),
                          ("Название мероприятия","Дата мероприятия","Время мероприятия"),
