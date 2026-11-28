@@ -1,16 +1,8 @@
-import sys
 import csv
 import os
-import smtplib
-from email.message import EmailMessage
-import tkinter as tk
-from tkinter import ttk
 import customtkinter as ctk
 from tkinter import messagebox
-
-from tkinter import filedialog
 import os
-
 from Table_class import Table
 from pathlib import Path
 from Filling_window import Enter_win
@@ -23,7 +15,8 @@ CSV_FILE_GUESTS = Path(__file__).resolve().parent.parent/"Data"/"guests.csv"
 CSV_FILE_SPENDING =Path(__file__).resolve().parent.parent/"Data"/"spending.csv"
 
 
-class Edit_window(ctk.CTkToplevel):
+class Edit_window_class(ctk.CTkToplevel):
+    
     def __init__(self,master):
         super().__init__(master)
         self.title("Event manager (Editing)")
@@ -55,7 +48,7 @@ class Edit_window(ctk.CTkToplevel):
         self.frame_of_attach.grid(column=0,row=3)
 
         self.btn_send = ctk.CTkButton(
-            self, text="Разослать всем пользователям", command=send_emails,font=("Arial", 12, "bold"))
+            self, text="Разослать всем пользователям", command=lambda: send_emails(self),font=("Arial", 12, "bold"))
 
         self.btn_send.grid(column=2, row=4, pady=15, ipady=10)
 

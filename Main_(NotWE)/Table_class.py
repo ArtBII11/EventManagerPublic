@@ -1,12 +1,8 @@
-import sys
 import csv
-import os
 import tkinter as tk
 from tkinter import ttk
 import customtkinter as ctk
 from tkinter import messagebox
-from tkinter import filedialog
-from Filling_window import Enter_win
 
 class Table(ctk.CTkFrame):
     def __init__(self,master,columns,headers,width,csv_file_I, name_lable = str,ac_creat=None):

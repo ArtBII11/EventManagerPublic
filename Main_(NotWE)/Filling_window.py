@@ -1,6 +1,5 @@
 import customtkinter as ctk
-# from Filling_window import Enter_win
-# from tkinter import messagebox
+
 
 class Enter_win(ctk.CTkToplevel):
     #,clicked_id
