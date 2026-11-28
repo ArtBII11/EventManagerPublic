@@ -103,7 +103,7 @@ class Edit_window(ctk.CTkToplevel):
                                      self.fill_rows)
         
         self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")
-        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(self.tree_of_spending,event))
+        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(event))
 
         self.ProgressBar_budget= ctk.CTkProgressBar(self.frame_budget_all)
         self.ProgressBar_budget.grid(row=1,column=0,columnspan=3,sticky="ew",ipady=5,padx=2,pady=5)
@@ -124,15 +124,15 @@ class Edit_window(ctk.CTkToplevel):
 
         
 
-    def fill_rows(self,tree_data,event=None):
+    def fill_rows(self,event=None):
             if event == None:
-                headers = tree_data.headers 
+                headers = self.headers 
                 row_values = None
                 win = Enter_win(self,headers,row_values)
                 self.wait_window(win)
 
                 if win.result:
-                    tree_data.create_row(win.result) # <--- СОХРАНЯЕМ!
+                    self.create_row(win.result) # <--- СОХРАНЯЕМ!
                 return
 
 
