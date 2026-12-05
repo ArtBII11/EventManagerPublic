@@ -9,13 +9,11 @@ from Table_class import Table
 from Filling_window import Enter_win
 from Actions import *
 
-from Tabs.Tab1 import Tab1
-from Tabs.Tab2 import Tab2
-from Tabs.Tab3 import Tab3
-from Tabs.Tab4 import Tab4
+from Tabs.MainTab import Tab1
+from Tabs.MembersTab import Tab2
+from Tabs.GuestsTab import Tab3
+from Tabs.BudgetTab import Tab4
 
-# CSV_FILE_MEETTINGS = r"D:\EM\pythonEventManager\Data\мeetings.csv"
-# CSV_FILE_MEETTINGS = Path(__file__).resolve().parent.parent / "Data" / "meetings.csv"
 
 CSV_FILE_MEMBERS =Path(__file__).resolve().parent.parent/"Data"/"members.csv"
 CSV_FILE_GUESTS = Path(__file__).resolve().parent.parent/"Data"/"guests.csv"
@@ -26,27 +24,9 @@ class Edit_window_class(ctk.CTkToplevel):
     
     def __init__(self,master):
         super().__init__(master)
-        self.title("Event manager (Editing)")
+        self.title("Event manager (Создание/Заполнение)")
         self.geometry("700x500")
    
-        # self.grid_columnconfigure(0, weight=1)  
-        # self.grid_columnconfigure(1, weight=1) 
-        # self.grid_columnconfigure(2, weight=1)   
-
-
-
-
-        # self.frame_g_m = ctk.CTkFrame(self)
-        # self.frame_g_m.grid(column=0,row=1,rowspan=2)
-        # self.frame_g_m.grid_rowconfigure(0, weight=1)  
-        # self.frame_g_m.grid_rowconfigure(1, weight=1)       
-        # self.frame_g_m.grid_columnconfigure(1, weight=1)
-        # self.frame_g_m.grid_columnconfigure(2, weight=0) 
-        # self.frame_g_m.grid_columnconfigure(0, weight=0)    
-
-
-
-
         self.tabedit =ctk.CTkTabview(self)
 
         self.tabedit.add("Главная")
@@ -54,7 +34,7 @@ class Edit_window_class(ctk.CTkToplevel):
         self.tabedit.add("Гости")
         self.tabedit.add("Бюджет")
 
-        self.tabedit.pack(fill="both", expand=True, padx=10, pady=10)
+        self.tabedit.pack(fill="both", expand=True, padx=10, pady=(10,0))
 
         self.widtab1 = Tab1(self.tabedit.tab("Главная"))
         self.widtab1.grid()
@@ -66,10 +46,18 @@ class Edit_window_class(ctk.CTkToplevel):
         self.widtab4.grid()
 
 
-        # self.btn_send = ctk.CTkButton(
-        #     self, text="Разослать всем пользователям", command=lambda: send_emails(self),font=("Arial", 12, "bold"))
 
-        # self.btn_send.grid(column=2, row=4, pady=15, ipady=10)
+        self.FrameStatus = ctk.CTkFrame(self)
+        self.FrameStatus.pack(ipady=10)
+
+        self.TextStatus = ctk.CTkLabel(self.FrameStatus)
+        self.TextStatus.pack(side="left",padx=(10,5),pady=10)
+
+        self.btn_send = ctk.CTkButton(
+            self.FrameStatus, text="Разослать всем пользователям", command=lambda: send_emails(self),font=("Arial", 12, "bold"))
+        self.btn_send.pack(side="right",padx=(5,10),pady=10)
+
+
 
 
         # self.entry_limit.bind("<Return>",self.enter_function_input)
@@ -118,58 +106,3 @@ class Edit_window_class(ctk.CTkToplevel):
     #     with open(csv_file, mode="w", encoding="utf-8-sig", newline="") as f:
     #         writer = csv.writer(f, delimiter=";")
     #         writer.writerows(test_data)
-
-
-    def check_value(self,*args):
-        try:
-
-
-            
-            limit = self.budget1_var.get().strip()
-            limit = float(limit)
-
-            all_data_spending = self.tree_of_spending.tree.get_children()
-
-            spend = limit
-
-            for i in range(0,len(self.tree_of_spending.tree.get_children())):
-                fh = all_data_spending[i]
-                name = self.tree_of_spending.tree.item(fh)["values"]
-                quantity = name[1]
-                price = name[2]
-                spend -= (float(price)*float(quantity))
-            
-            print("Потрачено:", spend)
-            print("Лимит:", limit)
-
-            
-
-
-            if limit == 0:
-                self.lable_budget.configure(text="Введи бюджет больше нуля")
-                self.ProgressBar_budget.configure(progress_color="#FCFDFB",fg_color="#8A8A8A")
-
-            elif spend<0 :
-                self.lable_budget.configure(text=f"Не хватает {round(abs(spend))} денег ")
-                self.ProgressBar_budget.set(round(limit/(limit-spend),3))
-                print(round(limit/(spend-limit),3))
-                self.ProgressBar_budget.configure(progress_color="#42B32C",fg_color="#872222")
-            elif spend>0:
-                self.lable_budget.configure(text=f"В запасе на {round(spend)} денег ")
-                self.ProgressBar_budget.set(round((limit-spend)/limit,3))
-                print((spend-limit)/limit)
-                self.ProgressBar_budget.configure(progress_color="#42B32C",fg_color="#2F821E")
-
-            elif spend==0:
-                        self.lable_budget.configure(text=f"Тютелька в тютельку!")
-                        self.ProgressBar_budget.set(round(abs((limit-spend)/limit),3))
-            
-                
-                
-                
-        except ValueError:
-            if limit == "":
-                self.lable_budget.configure(text="Вводите цифры, пожалуйста.")
-            else:
-                    self.lable_budget.configure(text="Вы вводите не цифры!")
-            self.ProgressBar_budget.configure(progress_color="#FCFDFB",fg_color="#8A8A8A")

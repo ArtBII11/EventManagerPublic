@@ -7,7 +7,7 @@ class Enter_win(ctk.CTkToplevel):
     def __init__(self,master,headers,data=None):
             
             super().__init__(master)
-            self.title("Event manager (Filling)")
+            self.title("Event manager (Создание/Заполнение)")
             self.geometry("500x350")
             self.resizable(False,False)
 
