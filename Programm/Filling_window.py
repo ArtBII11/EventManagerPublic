@@ -34,7 +34,7 @@ class Enter_win(ctk.CTkToplevel):
                 frame_entry.grid_columnconfigure(0, weight=1)  
                 frame_entry.grid_columnconfigure(1, weight=1) 
                 frame_entry.grid_columnconfigure(2, weight=1) 
-                frame_entry.grid_rowconfigure(0,weight=1) # <------------------------------------------------------- Сделать по короче
+                frame_entry.grid_rowconfigure(0,weight=1) 
                 frame_entry.grid_rowconfigure(1,weight=1)
                 frame_entry.grid_rowconfigure(2,weight=1)
                 frame_entry.grid_rowconfigure(3,weight=1)

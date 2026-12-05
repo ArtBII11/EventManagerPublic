@@ -1,11 +1,8 @@
 import os
 import smtplib
 from email.message import EmailMessage
-import tkinter as tk
 from tkinter import messagebox
-from tkinter import ttk
 from tkinter import filedialog
-import os
 import docx
 import json
 from pathlib import Path
@@ -173,7 +170,7 @@ def send_emails(window):
 
 
 
-def attach_file_doc(id_button):
+def form_file_doc(id_button):
     global text_guest
     global text_member
 

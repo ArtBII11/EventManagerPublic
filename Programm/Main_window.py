@@ -1,9 +1,7 @@
 import customtkinter as ctk
-from Table_class import Table
-
-from Edit_window import Edit_window_class
 from pathlib import Path
 
+from Table_class import Table
 from Edit_window import *
 
 
@@ -18,15 +16,26 @@ root.grid_columnconfigure(1, weight=2)
 root.grid_columnconfigure(2, weight=0) 
 root.grid_rowconfigure(1,weight=1)
 
-def clicked(*args):
+tabview = ctk.CTkTabview(root)
+tabview.grid(column=1,row=0)
+
+tab1 = tabview.add("tab1")
+tab2 = tabview.add("tab2")
+
+
+
+def new_met(*args):
     Edit_window_class(root)
 
-tree_of_meetings = Table(root,("name_of_meet", "date", "time"),
+def edit():
+    pass
+
+tree_of_meetings = Table(tabview.tab("tab1"),("name_of_meet", "date", "time"),
                          ("Название мероприятия","Дата мероприятия","Время мероприятия"),
                          (120,110,120),
                          CSV_FILE_MEETTINGS,
                          "Список запланированных мероприятий",
-                         clicked)
+                         new_met)
 
 
 

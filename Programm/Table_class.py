@@ -193,9 +193,5 @@ class Table(ctk.CTkFrame):
 
     def create_row(self,values):
 
-        # self.tree.insert("", "end", values=values)
-
-        empty_values = [""] * len(self.columns)
         self.tree.insert("", "end", values=values)
-    
         self.save_to_csv()

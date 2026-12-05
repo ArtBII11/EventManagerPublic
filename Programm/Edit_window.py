@@ -3,13 +3,15 @@ import os
 import customtkinter as ctk
 from tkinter import messagebox
 import os
-from Table_class import Table
 from pathlib import Path
+
+from Table_class import Table
 from Filling_window import Enter_win
 from Actions import *
 
 # CSV_FILE_MEETTINGS = r"D:\EM\pythonEventManager\Data\мeetings.csv"
 # CSV_FILE_MEETTINGS = Path(__file__).resolve().parent.parent / "Data" / "meetings.csv"
+
 CSV_FILE_MEMBERS =Path(__file__).resolve().parent.parent/"Data"/"members.csv"
 CSV_FILE_GUESTS = Path(__file__).resolve().parent.parent/"Data"/"guests.csv"
 CSV_FILE_SPENDING =Path(__file__).resolve().parent.parent/"Data"/"spending.csv"
@@ -20,12 +22,16 @@ class Edit_window_class(ctk.CTkToplevel):
     def __init__(self,master):
         super().__init__(master)
         self.title("Event manager (Editing)")
-        self.geometry("990x900")
+        self.geometry("990x1000")
    
         self.grid_columnconfigure(0, weight=1)  
         self.grid_columnconfigure(1, weight=1) 
         self.grid_columnconfigure(2, weight=1)   
 
+
+        # self.tabedit =ctk.CTkTabview(self)
+        # self.tab1 = self.tabedit.add("tab1")
+        # self.tab2 = self.tabedit.add("tab2")
 
         self.frame_g_m = ctk.CTkFrame(self)
         self.frame_g_m.grid(column=0,row=1,rowspan=2)
@@ -40,12 +46,15 @@ class Edit_window_class(ctk.CTkToplevel):
 
 
         self.tree_of_guests.grid(column=1,row=0,padx=10,pady=5,ipadx=40,sticky="nsew")
+        
         self.tree_of_members.grid(column=1,row=1,padx=10,pady=5,sticky="nsew")
+
         self.tree_of_guests.TreeviewSelect(lambda event: self.fill_rows(None,event))
+
         self.tree_of_members.TreeviewSelect(lambda event: self.fill_rows(None,event))
 
-        self.frame_of_attach = ctk.CTkFrame(self)
-        self.frame_of_attach.grid(column=0,row=3)
+        self.frame_of_form = ctk.CTkFrame(self)
+        self.frame_of_form.grid(column=0,row=3)
 
         self.btn_send = ctk.CTkButton(
             self, text="Разослать всем пользователям", command=lambda: send_emails(self),font=("Arial", 12, "bold"))
@@ -53,13 +62,16 @@ class Edit_window_class(ctk.CTkToplevel):
         self.btn_send.grid(column=2, row=4, pady=15, ipady=10)
 
 
-        self.btn_attach_member = ctk.CTkButton(self.frame_of_attach,text="Прикрепить шаблон участника",command=lambda:attach_file_doc("member"),font=("Arial", 12, "bold"))
-        self.btn_attach_member.grid(column=0, row=0, pady=15,padx=5, ipady=10)
+        self.btn_form_member = ctk.CTkButton(self.frame_of_form,text="Прикрепить шаблон участника",command=lambda:form_file_doc("member"),font=("Arial", 12, "bold"))
+        self.btn_form_member.grid(column=0, row=0, pady=15,padx=5, ipady=10)
 
-        self.btn_attach_guest = ctk.CTkButton(self.frame_of_attach,text="Прикрепить шаблон гостя",command=lambda:attach_file_doc("guest"),font=("Arial", 12, "bold"))
-        self.btn_attach_guest.grid(column=1, row=0, pady=15,padx=5, ipady=10)
+        self.btn_form_guest = ctk.CTkButton(self.frame_of_form,text="Прикрепить шаблон гостя",command=lambda:form_file_doc("guest"),font=("Arial", 12, "bold"))
+        self.btn_form_guest.grid(column=1, row=0, pady=15,padx=5, ipady=10)
 
+        
+        # self.btn_attach_guest = ctk.CTkButton
 
+        # self.btn_attach_member = ctk.CTkButton
 
 
         self.entry_name = ctk.CTkEntry(self,font=("Arial", 13),placeholder_text="Введите сюда название...")
@@ -114,7 +126,7 @@ class Edit_window_class(ctk.CTkToplevel):
 
         self.entry_limit = ctk.CTkEntry(self.frame_budget_all,textvariable=self.budget1_var,placeholder_text="Введите сумму бюджета")
         self.entry_limit.grid(column=0,row=0,padx=10,sticky="we",ipady=10)
-        self.entry_limit.bind("<Return>",self.enter_function_input)
+        # self.entry_limit.bind("<Return>",self.enter_function_input)
 
         
 
@@ -132,7 +144,7 @@ class Edit_window_class(ctk.CTkToplevel):
                 self.wait_window(win)
 
                 if win.result:
-                    tree_class.create_row(win.result) # <--- СОХРАНЯЕМ!
+                    tree_class.create_row(win.result) 
                 return
 
 
@@ -163,9 +175,6 @@ class Edit_window_class(ctk.CTkToplevel):
                         tree_w.master.save_row(win.result,clicked_id)
                 else:
                     return
-
-
-    # def attach_file_doc(self,id_button): # <-- Функция находится в доработке
 
     def load_data_from_csv(self,csv_file):
         """Функция загрузки данных из CSV-файла."""
@@ -211,11 +220,6 @@ class Edit_window_class(ctk.CTkToplevel):
     #         writer = csv.writer(f, delimiter=";")
     #         writer.writerows(test_data)
 
-    def add_table(self,var): # <-- Функция находится в доработке
-        pass
-
-    def enter_function_input(self,event): # <-- Функция находится в доработке
-        pass
 
     def check_value(self,*args):
         try:
