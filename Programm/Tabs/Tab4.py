@@ -1,0 +1,46 @@
+import csv
+import os
+import customtkinter as ctk
+from tkinter import messagebox
+import os
+from pathlib import Path
+
+from Table_class import Table
+from Filling_window import Enter_win
+from Actions import *
+
+CSV_FILE_SPENDING =Path(__file__).resolve().parent.parent/"Data"/"spending.csv"
+
+class tab4(ctk.CTkFrame):
+    def __init__(self, master):
+        super().__init__(master)
+
+        self.frame_budget_all = ctk.CTkFrame(self)
+        self.frame_budget_all.grid(row=2, column=1,sticky="sewn",columnspan=2,padx=20)
+        self.frame_budget_all.grid_columnconfigure(0,weight=1)
+        self.frame_budget_all.grid_columnconfigure(1,weight=2)
+        self.lable_budget = ctk.CTkLabel(self.frame_budget_all,text="Нет проблем с бюджетом",font=("Arial",12))
+        self.lable_budget.grid(row=0,column=1)
+
+
+        self.tree_of_spending =Table(self.frame_budget_all,("name", "sum", "cost","ry"),
+        ("Название","Количество","Цена за один","Ответственный"),
+        (120,50,100,130),
+        CSV_FILE_SPENDING,
+        "Список трат",
+        self.fill_rows)
+                
+        self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")
+        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(None,event))
+        
+        self.ProgressBar_budget= ctk.CTkProgressBar(self.frame_budget_all)
+        self.ProgressBar_budget.grid(row=1,column=0,columnspan=3,sticky="ew",ipady=5,padx=2,pady=5)
+
+
+        self.budget1_var= ctk.StringVar()
+        self.budget1_var.trace_add("write",self.check_value)
+        self.budget1_var.set(0)
+        
+        
+        self.entry_limit = ctk.CTkEntry(self.frame_budget_all,textvariable=self.budget1_var,placeholder_text="Введите сумму бюджета")
+        self.entry_limit.grid(column=0,row=0,padx=10,sticky="we",ipady=10)
