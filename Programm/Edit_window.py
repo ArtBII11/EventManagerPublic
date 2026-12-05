@@ -9,6 +9,11 @@ from Table_class import Table
 from Filling_window import Enter_win
 from Actions import *
 
+from Tabs.Tab1 import Tab1
+from Tabs.Tab2 import Tab2
+from Tabs.Tab3 import Tab3
+from Tabs.Tab4 import Tab4
+
 # CSV_FILE_MEETTINGS = r"D:\EM\pythonEventManager\Data\мeetings.csv"
 # CSV_FILE_MEETTINGS = Path(__file__).resolve().parent.parent / "Data" / "meetings.csv"
 
@@ -22,159 +27,53 @@ class Edit_window_class(ctk.CTkToplevel):
     def __init__(self,master):
         super().__init__(master)
         self.title("Event manager (Editing)")
-        self.geometry("990x1000")
+        self.geometry("700x500")
    
-        self.grid_columnconfigure(0, weight=1)  
-        self.grid_columnconfigure(1, weight=1) 
-        self.grid_columnconfigure(2, weight=1)   
-
-
-        # self.tabedit =ctk.CTkTabview(self)
-        # self.tab1 = self.tabedit.add("tab1")
-        # self.tab2 = self.tabedit.add("tab2")
-
-        self.frame_g_m = ctk.CTkFrame(self)
-        self.frame_g_m.grid(column=0,row=1,rowspan=2)
-        self.frame_g_m.grid_rowconfigure(0, weight=1)  
-        self.frame_g_m.grid_rowconfigure(1, weight=1)       
-        self.frame_g_m.grid_columnconfigure(1, weight=1)
-        self.frame_g_m.grid_columnconfigure(2, weight=0) 
-        self.frame_g_m.grid_columnconfigure(0, weight=0)    
-
-        self.tree_of_members = Table(self.frame_g_m,("name", "email","role"),("Имя","Email","Роль"),(140,160,80),CSV_FILE_MEMBERS,"Список участников",self.fill_rows)
-        self.tree_of_guests = Table(self.frame_g_m,("name", "email"),("Имя","Email"),(180,200),CSV_FILE_GUESTS,"Список гостей",self.fill_rows)
-
-
-        self.tree_of_guests.grid(column=1,row=0,padx=10,pady=5,ipadx=40,sticky="nsew")
-        
-        self.tree_of_members.grid(column=1,row=1,padx=10,pady=5,sticky="nsew")
-
-        self.tree_of_guests.TreeviewSelect(lambda event: self.fill_rows(None,event))
-
-        self.tree_of_members.TreeviewSelect(lambda event: self.fill_rows(None,event))
-
-        self.frame_of_form = ctk.CTkFrame(self)
-        self.frame_of_form.grid(column=0,row=3)
-
-        self.btn_send = ctk.CTkButton(
-            self, text="Разослать всем пользователям", command=lambda: send_emails(self),font=("Arial", 12, "bold"))
-
-        self.btn_send.grid(column=2, row=4, pady=15, ipady=10)
-
-
-        self.btn_form_member = ctk.CTkButton(self.frame_of_form,text="Прикрепить шаблон участника",command=lambda:form_file_doc("member"),font=("Arial", 12, "bold"))
-        self.btn_form_member.grid(column=0, row=0, pady=15,padx=5, ipady=10)
-
-        self.btn_form_guest = ctk.CTkButton(self.frame_of_form,text="Прикрепить шаблон гостя",command=lambda:form_file_doc("guest"),font=("Arial", 12, "bold"))
-        self.btn_form_guest.grid(column=1, row=0, pady=15,padx=5, ipady=10)
-
-        
-        # self.btn_attach_guest = ctk.CTkButton
-
-        # self.btn_attach_member = ctk.CTkButton
-
-
-        self.entry_name = ctk.CTkEntry(self,font=("Arial", 13),placeholder_text="Введите сюда название...")
-        self.entry_name.grid(column=1,row=0,sticky="ew",ipady=10,ipadx=20,pady=20,padx=(0,15),columnspan=2)
-
-        self.frame_DataTime = ctk.CTkFrame(self)
-        self.frame_DataTime.grid(column=1,row=1,sticky="ns",pady=(60,60),padx=0,columnspan=2) # <<--- Фрейм соединяющий дату и время
-
-        self.frame_DataTime.grid_rowconfigure(0,weight=0)
-        self.frame_DataTime.grid_rowconfigure(1,weight=1) # <<--- Настройка фрейма соединяющий дату и время
-        self.frame_DataTime.grid_rowconfigure(2,weight=0)
-
-        self.entry_time = ctk.CTkEntry(self.frame_DataTime,placeholder_text="Время...")
-        self.entry_time.grid(column=0,row=0,pady=5,ipady=5,sticky="nw",padx=10)
-
-        self.entry_data = ctk.CTkEntry(self.frame_DataTime,placeholder_text="Дата...")
-        self.entry_data.grid(column=0,row=2,pady=5,ipady=5,sticky="sw",padx=10)
-
-
-        self.frame_budget_all = ctk.CTkFrame(self)
-        self.frame_budget_all.grid(row=2, column=1,sticky="sewn",columnspan=2,padx=20)
-
-        self.frame_budget_all.grid_columnconfigure(0,weight=1)
-        self.frame_budget_all.grid_columnconfigure(1,weight=2)
-
-        self.lable_budget = ctk.CTkLabel(self.frame_budget_all,text="Нет проблем с бюджетом",font=("Arial",12))
-        self.lable_budget.grid(row=0,column=1)
-
-
-        self.tree_of_spending =Table(self.frame_budget_all,("name", "sum", "cost","ry"),
-                                     ("Название","Количество","Цена за один","Ответственный"),
-                                     (120,50,100,130),
-                                     CSV_FILE_SPENDING,
-                                     "Список трат",
-                                     self.fill_rows)
-        
-        self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")
-        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(None,event))
-
-        self.ProgressBar_budget= ctk.CTkProgressBar(self.frame_budget_all)
-        self.ProgressBar_budget.grid(row=1,column=0,columnspan=3,sticky="ew",ipady=5,padx=2,pady=5)
+        # self.grid_columnconfigure(0, weight=1)  
+        # self.grid_columnconfigure(1, weight=1) 
+        # self.grid_columnconfigure(2, weight=1)   
 
 
 
 
+        # self.frame_g_m = ctk.CTkFrame(self)
+        # self.frame_g_m.grid(column=0,row=1,rowspan=2)
+        # self.frame_g_m.grid_rowconfigure(0, weight=1)  
+        # self.frame_g_m.grid_rowconfigure(1, weight=1)       
+        # self.frame_g_m.grid_columnconfigure(1, weight=1)
+        # self.frame_g_m.grid_columnconfigure(2, weight=0) 
+        # self.frame_g_m.grid_columnconfigure(0, weight=0)    
 
 
-        self.budget1_var= ctk.StringVar()
-        self.budget1_var.trace_add("write",self.check_value)
-        self.budget1_var.set(0)
 
 
-        self.entry_limit = ctk.CTkEntry(self.frame_budget_all,textvariable=self.budget1_var,placeholder_text="Введите сумму бюджета")
-        self.entry_limit.grid(column=0,row=0,padx=10,sticky="we",ipady=10)
+        self.tabedit =ctk.CTkTabview(self)
+
+        self.tabedit.add("Главная")
+        self.tabedit.add("Участники")
+        self.tabedit.add("Гости")
+        self.tabedit.add("Бюджет")
+
+        self.tabedit.pack(fill="both", expand=True, padx=10, pady=10)
+
+        self.widtab1 = Tab1(self.tabedit.tab("Главная"))
+        self.widtab1.grid()
+        self.widtab2 = Tab2(self.tabedit.tab("Участники"),CSV_FILE_MEMBERS)
+        self.widtab2.grid()
+        self.widtab3 = Tab3(self.tabedit.tab("Гости"),CSV_FILE_GUESTS)
+        self.widtab3.grid()
+        self.widtab4 = Tab4(self.tabedit.tab("Бюджет"),CSV_FILE_SPENDING)
+        self.widtab4.grid()
+
+
+        # self.btn_send = ctk.CTkButton(
+        #     self, text="Разослать всем пользователям", command=lambda: send_emails(self),font=("Arial", 12, "bold"))
+
+        # self.btn_send.grid(column=2, row=4, pady=15, ipady=10)
+
+
         # self.entry_limit.bind("<Return>",self.enter_function_input)
 
-        
-
-    def fill_rows(self,tree_class=None,event=None):
-            if event == None:
-                print("Нет Event")
-                tree = tree_class.tree
-                print(tree)
-                columns = tree["columns"]
-
-                headers = [tree.heading(col, "text") for col in columns]
-
-                row_values = None
-                win = Enter_win(self,headers,row_values)
-                self.wait_window(win)
-
-                if win.result:
-                    tree_class.create_row(win.result) 
-                return
-
-
-            else:  
-                print("Есть Event")
-                tree_w = event.widget
-                selected = tree_w.selection()
-                if selected:
-                    clicked_id = selected[0]
-                
-                    columns = tree_w["columns"]
-
-                    headers = []
-                    for i in columns:
-                        col = tree_w.heading(i,"text")
-                        headers.append(col)
-                    print(headers)
-
-                    row_info = tree_w.item(clicked_id)
-                    row_values = row_info["values"]
-
-                    print(f"Полный состав: {row_values}")
-                # ctk.CTkInputDialog(text="", title="")
-                    win = Enter_win(self,headers,row_values)
-                    self.wait_window(win)
-
-                    if win.result:
-                        tree_w.master.save_row(win.result,clicked_id)
-                else:
-                    return
 
     def load_data_from_csv(self,csv_file):
         """Функция загрузки данных из CSV-файла."""

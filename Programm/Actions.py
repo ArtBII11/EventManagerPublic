@@ -7,6 +7,8 @@ import docx
 import json
 from pathlib import Path
 
+from Filling_window import Enter_win
+
 text_guest = ""
 text_member = ""
 
@@ -229,3 +231,104 @@ def form_file_doc(id_button):
                     "Ошибка",
                     f"Не удалось прочитать файл. Возможно, он открыт в другой программе.\nОшибка: {e}",
                 )
+
+
+def fill_rows(window,tree_class=None,event=None):
+            if event == None:
+                print("Нет Event")
+                tree = tree_class.tree
+                print(tree)
+                columns = tree["columns"]
+
+                headers = [tree.heading(col, "text") for col in columns]
+
+                row_values = None
+                win = Enter_win(window,headers,row_values)
+                window.wait_window(win)
+
+                if win.result:
+                    tree_class.create_row(win.result) 
+                return
+
+
+            else:  
+                print("Есть Event")
+                tree_w = event.widget
+                selected = tree_w.selection()
+                if selected:
+                    clicked_id = selected[0]
+                
+                    columns = tree_w["columns"]
+
+                    headers = []
+                    for i in columns:
+                        col = tree_w.heading(i,"text")
+                        headers.append(col)
+                    print(headers)
+
+                    row_info = tree_w.item(clicked_id)
+                    row_values = row_info["values"]
+
+                    print(f"Полный состав: {row_values}")
+
+                    win = Enter_win(window,headers,row_values)
+                    window.wait_window(win)
+
+                    if win.result:
+                        tree_w.master.save_row(win.result,clicked_id)
+                else:
+                    return
+
+def check_value(window,*args):
+        try:
+
+
+            
+            limit = window.budget1_var.get().strip()
+            limit = float(limit)
+
+            all_data_spending = window.tree_of_spending.tree.get_children()
+
+            spend = limit
+
+            for i in range(0,len(window.tree_of_spending.tree.get_children())):
+                fh = all_data_spending[i]
+                name = window.tree_of_spending.tree.item(fh)["values"]
+                quantity = name[1]
+                price = name[2]
+                spend -= (float(price)*float(quantity))
+            
+            print("Потрачено:", spend)
+            print("Лимит:", limit)
+
+            
+
+
+            if limit == 0:
+                window.lable_budget.configure(text="Введи бюджет больше нуля")
+                window.ProgressBar_budget.configure(progress_color="#FCFDFB",fg_color="#8A8A8A")
+
+            elif spend<0 :
+                window.lable_budget.configure(text=f"Не хватает {round(abs(spend))} денег ")
+                window.ProgressBar_budget.set(round(limit/(limit-spend),3))
+                print(round(limit/(spend-limit),3))
+                window.ProgressBar_budget.configure(progress_color="#42B32C",fg_color="#872222")
+            elif spend>0:
+                window.lable_budget.configure(text=f"В запасе на {round(spend)} денег ")
+                window.ProgressBar_budget.set(round((limit-spend)/limit,3))
+                print((spend-limit)/limit)
+                window.ProgressBar_budget.configure(progress_color="#42B32C",fg_color="#2F821E")
+
+            elif spend==0:
+                        window.lable_budget.configure(text=f"Тютелька в тютельку!")
+                        window.ProgressBar_budget.set(round(abs((limit-spend)/limit),3))
+            
+                
+                
+                
+        except ValueError:
+            if limit == "":
+                window.lable_budget.configure(text="Вводите цифры, пожалуйста.")
+            else:
+                window.lable_budget.configure(text="Вы вводите не цифры!")
+            window.ProgressBar_budget.configure(progress_color="#FCFDFB",fg_color="#8A8A8A")

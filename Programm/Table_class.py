@@ -39,7 +39,7 @@ class Table(ctk.CTkFrame):
 
         self.button_c = ctk.CTkButton(self.frame_but,text="Создать",)
 
-        self.button_c.configure(command=lambda: ac_creat(self))
+        self.button_c.configure(command=lambda: ac_creat(self.master,self))
 
         self.button_c.grid(column=0,row=0)
 

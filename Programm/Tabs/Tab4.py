@@ -9,10 +9,10 @@ from Table_class import Table
 from Filling_window import Enter_win
 from Actions import *
 
-CSV_FILE_SPENDING =Path(__file__).resolve().parent.parent/"Data"/"spending.csv"
 
-class tab4(ctk.CTkFrame):
-    def __init__(self, master):
+
+class Tab4(ctk.CTkFrame):
+    def __init__(self, master,file_spending):
         super().__init__(master)
 
         self.frame_budget_all = ctk.CTkFrame(self)
@@ -26,19 +26,19 @@ class tab4(ctk.CTkFrame):
         self.tree_of_spending =Table(self.frame_budget_all,("name", "sum", "cost","ry"),
         ("Название","Количество","Цена за один","Ответственный"),
         (120,50,100,130),
-        CSV_FILE_SPENDING,
+        file_spending,
         "Список трат",
-        self.fill_rows)
+        fill_rows)
                 
         self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")
-        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(None,event))
+        self.tree_of_spending.TreeviewSelect(lambda event: fill_rows(self.master,None,event))
         
         self.ProgressBar_budget= ctk.CTkProgressBar(self.frame_budget_all)
         self.ProgressBar_budget.grid(row=1,column=0,columnspan=3,sticky="ew",ipady=5,padx=2,pady=5)
 
 
         self.budget1_var= ctk.StringVar()
-        self.budget1_var.trace_add("write",self.check_value)
+        self.budget1_var.trace_add("write",lambda *args :check_value(self))
         self.budget1_var.set(0)
         
         

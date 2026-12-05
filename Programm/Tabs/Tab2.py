@@ -9,21 +9,21 @@ from Table_class import Table
 from Filling_window import Enter_win
 from Actions import *
 
-CSV_FILE_MEMBERS = Path(__file__).resolve().parent.parent/"Data"/"members.csv"
 
-class tab2(ctk.CTkFrame):
-    def __init__(self, master):
+
+class Tab2(ctk.CTkFrame):
+    def __init__(self, master,file_members):
         super().__init__(master)
 
-        self.tree_of_members = Table(self.frame_g_m,("name", "email","role"),("Имя","Email","Роль")
+        self.tree_of_members = Table(self.master,("name", "email","role"),("Имя","Email","Роль")
                                      ,(140,160,80)
-                                     ,CSV_FILE_MEMBERS
+                                     ,file_members
                                      ,"Список участников"
-                                     ,self.fill_rows)
+                                     ,fill_rows)
 
         self.tree_of_members.grid(column=1,row=1,padx=10,pady=5,sticky="nsew")
 
-        self.tree_of_members.TreeviewSelect(lambda event: self.fill_rows(None,event))
+        self.tree_of_members.TreeviewSelect(lambda event: fill_rows(self.master,None,event))
 
         self.btn_form_member = ctk.CTkButton(self,text="Прикрепить шаблон участника",command=lambda:form_file_doc("member"),font=("Arial", 12, "bold"))
 
