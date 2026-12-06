@@ -37,13 +37,13 @@ class Table(ctk.CTkFrame):
 
         
 
-        self.button_c = ctk.CTkButton(self.frame_but,text="Создать",)
+        self.button_c = ctk.CTkButton(self.frame_but,text="➕ Создать",)
 
         self.button_c.configure(command=lambda: ac_creat(self.master,self))
 
         self.button_c.grid(column=0,row=0)
 
-        self.button_d = ctk.CTkButton(self.frame_but,text="Удалить",command=self.delete_row)
+        self.button_d = ctk.CTkButton(self.frame_but,text="❌ Удалить",command=self.delete_row)
         self.button_d.grid(column=1,row=0)
 
         for colum,header,wih in zip(columns,headers,width):

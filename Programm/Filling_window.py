@@ -1,4 +1,5 @@
 import customtkinter as ctk
+from tkinter import messagebox
 class Enter_win(ctk.CTkToplevel):
     #,clicked_id
     #,on_save=None
@@ -8,7 +9,16 @@ class Enter_win(ctk.CTkToplevel):
             
             super().__init__(master)
             self.title("Event manager (Создание/Заполнение)")
-            self.geometry("500x350")
+            
+            
+
+            win_width = 500
+            win_height = 200
+
+            x = master.winfo_rootx() + (master.winfo_width() // 2) - (win_width // 2)
+            y = master.winfo_rooty() + (master.winfo_height() // 2) - (win_height // 2)
+
+            self.geometry(f"{win_width}x{win_height}+{x}+{y}")
             self.resizable(False,False)
 
             self.transient(master)
@@ -20,25 +30,30 @@ class Enter_win(ctk.CTkToplevel):
             self.data = data
 
             frame_entry = ctk.CTkFrame(self)
+
             self.grid_columnconfigure(0, weight=0)  
             self.grid_columnconfigure(1, weight=2) 
             self.grid_columnconfigure(2, weight=0)
-            self.grid_rowconfigure(0, weight=2)
+            self.grid_rowconfigure(0, weight=1)
             self.grid_rowconfigure(1, weight=1)
+            self.grid_rowconfigure(2, weight=1)
 
-            frame_entry.grid(column=1,row=0)
+            frame_entry.grid(column=1,row=1)
+
+            frame_entry.grid_columnconfigure(0, weight=1)  
+            frame_entry.grid_columnconfigure(1, weight=1) 
+            frame_entry.grid_columnconfigure(2, weight=1) 
+            frame_entry.grid_rowconfigure(0,weight=1) 
+            frame_entry.grid_rowconfigure(1,weight=1)
+            frame_entry.grid_rowconfigure(2,weight=1)
+            frame_entry.grid_rowconfigure(3,weight=1)
+            frame_entry.grid_rowconfigure(4,weight=1)
 
             self.entries = []
 
             for i,head in enumerate(headers):
-                frame_entry.grid_columnconfigure(0, weight=1)  
-                frame_entry.grid_columnconfigure(1, weight=1) 
-                frame_entry.grid_columnconfigure(2, weight=1) 
-                frame_entry.grid_rowconfigure(0,weight=1) 
-                frame_entry.grid_rowconfigure(1,weight=1)
-                frame_entry.grid_rowconfigure(2,weight=1)
-                frame_entry.grid_rowconfigure(3,weight=1)
-                frame_entry.grid_rowconfigure(4,weight=1)
+
+                
 
                 entry = ctk.CTkEntry(frame_entry,placeholder_text=head)
                 lable = ctk.CTkLabel(frame_entry,text=head)
@@ -57,7 +72,10 @@ class Enter_win(ctk.CTkToplevel):
                 self.entries.append(entry)
 
             self.button = ctk.CTkButton(self,text="Сохранить",command=self.save)
-            self.button.grid(column=1,row=1)
+            self.button.grid(column=1,row=2)
+
+            self.Text = ctk.CTkLabel(self,text="Редактируется строка из таблицы")
+            self.Text.grid(column=1,row=0)
             
 
     def save(self):
@@ -66,11 +84,37 @@ class Enter_win(ctk.CTkToplevel):
             values.append(i.get())
 
         if not values[0].strip():
+            messagebox.showerror("Ошибка","Не может первое поле быть пустым!",parent=self)
             return
 
-        self.result = values
+        for i, head in enumerate(self.headers):
+            val = values[i].strip()
+            head_lower = head.lower()
+
+      # Проверяем, является ли текущее поле числовым по вашим ключам или русским названиям
+            is_number_field = head_lower in ["sum", "cost"] or any( kw in head_lower for kw in ["количество","цена за один",])
+
+            if is_number_field:
+                 if val:  # Если поле заполнено, проверяем на число
+                    try:
+                        float(val)
+                    except ValueError:
+                        messagebox.showerror(
+                        "Ошибка ввода",f"В поле '{head}' разрешено вводить только числа!",parent=self)
+                        return  # Прерываем сохранение, окно не закроется
+
+            if head_lower == "email":
+                if val:
+                    allowed_domains = ("gmail.com", "yandex.ru", "mail.ru")
+                    if "@" not in val or not val.endswith(allowed_domains):
+                        domains_str = ", ".join(allowed_domains)
+                        messagebox.showerror("Ошибка ввода",f"Поле '{head}' должно содержать '@' и оканчиваться на один из доменов: {domains_str}",parent=self,)
+                        return
+
         
-        # self.on_save(values,self.clicked_id)
+        
+
+        self.result = values
         self.destroy()
         
 

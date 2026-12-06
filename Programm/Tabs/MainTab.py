@@ -6,10 +6,6 @@ import os
 from pathlib import Path
 
 from Updown_choice import Up_down
-from Table_class import Table
-from Filling_window import Enter_win
-from Actions import *
-
 from datetime import datetime
 
 class Tab1(ctk.CTkFrame):
@@ -95,6 +91,16 @@ class Tab1(ctk.CTkFrame):
 
         self.LableDay = ctk.CTkLabel(self.Data_Frame,text="День:")
         self.LableDay.grid(column=0,row=2)
+
+    def get_time(self):
+        time = f"{self.TimeHour.get_info()}:{self.TimeMin.get_info()}"
+        return time
+    def get_data(self):
+        data = f"{self.DayBox.get()}.{self.MonthBox.get()}.{self.YearBox.get()}"
+        return data
+    def get_name(self):
+        name = self.entry_name.get()
+        return name
 
         # self.entry_time = ctk.CTkEntry(self,placeholder_text="Время...")
         # self.entry_time.grid(column=0,row=1,pady=5,ipady=5,sticky="nw",padx=10)

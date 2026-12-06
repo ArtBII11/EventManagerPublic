@@ -6,13 +6,11 @@ import os
 from pathlib import Path
 
 from Table_class import Table
-from Filling_window import Enter_win
-from Actions import *
 
 
 
 class Tab4(ctk.CTkFrame):
-    def __init__(self, master,file_spending):
+    def __init__(self, master,file_spending,fill_rows_f,check_value_f):
         super().__init__(master)
 
         self.frame_budget_all = ctk.CTkFrame(self)
@@ -28,19 +26,22 @@ class Tab4(ctk.CTkFrame):
         (120,50,100,130),
         file_spending,
         "Список трат",
-        fill_rows)
+        fill_rows_f)
                 
         self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")
-        self.tree_of_spending.TreeviewSelect(lambda event: fill_rows(self.master,None,event))
+        self.tree_of_spending.TreeviewSelect(lambda event: fill_rows_f(self.master,None,event))
         
         self.ProgressBar_budget= ctk.CTkProgressBar(self.frame_budget_all)
         self.ProgressBar_budget.grid(row=1,column=0,columnspan=3,sticky="ew",ipady=5,padx=2,pady=5)
 
 
         self.budget1_var= ctk.StringVar()
-        self.budget1_var.trace_add("write",lambda *args :check_value(self))
+        self.budget1_var.trace_add("write",lambda *args :check_value_f(self))
         self.budget1_var.set(0)
         
         
         self.entry_limit = ctk.CTkEntry(self.frame_budget_all,textvariable=self.budget1_var,placeholder_text="Введите сумму бюджета")
         self.entry_limit.grid(column=0,row=0,padx=10,sticky="we",ipady=10)
+
+    def get_budget(self):
+        return self.frame_budget_all, self.entry_limit

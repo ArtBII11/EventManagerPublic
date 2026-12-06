@@ -9,6 +9,7 @@ from pathlib import Path
 
 from Filling_window import Enter_win
 
+
 text_guest = ""
 text_member = ""
 
@@ -25,16 +26,16 @@ def load_settings():
 
 
 
-def send_emails(window):
+def send_emails(Tab1,Tab2,Tab3):
     global text_member
     global text_guest
 
-    entry_name = window.entry_name
-    entry_time = window.entry_time
-    entry_data = window.entry_data
+    entry_name = Tab1.get_name()
+    entry_time = Tab1.get_time()
+    entry_data = Tab1.get_data()
 
-    tree_of_members = window.tree_of_members.tree
-    tree_of_guest = window.tree_of_guests.tree
+    tree_of_members = Tab2.get_table_members().tree
+    tree_of_guest = Tab3.get_table_guests().tree
 
 
     all_items_members = tree_of_members.get_children()
@@ -129,13 +130,13 @@ def send_emails(window):
 
         
         if current_text == "":
-            content= f"Здравствуйте, {user_name}! Вы наш {sub_prex} данного мероприятия! \n Дата проведения мероприятия: {entry_data.get()} \n Время начала его: {entry_time.get()}."
+            content= f"Здравствуйте, {user_name}! Вы наш {sub_prex} данного мероприятия! \n Дата проведения мероприятия: {entry_data} \n Время начала его: {entry_time}."
         else:
             content = current_text
 
 
         msg = EmailMessage()
-        msg["Subject"] = f" Приглашение на мероприятие {entry_name.get()}"
+        msg["Subject"] = f" Приглашение на мероприятие {entry_name}"
         msg["From"] = SENDER
         msg["To"] = RECIPIENT
 
@@ -173,6 +174,7 @@ def send_emails(window):
 
 
 def form_file_doc(id_button):
+
     global text_guest
     global text_member
 
