@@ -9,9 +9,11 @@ from Table_class import Table
 from Filling_window import Enter_win
 from Actions import *
 
-from Tabs import Tab1, Tab2, Tab3, Tab4
-
-
+# from Tabs import Tab1, Tab2, Tab3, Tab4
+from Tabs.BudgetTab import Tab4 as BudgetTab
+from Tabs.GuestsTab import Tab3 as GuestsTab
+from Tabs.MainTab import Tab1 as MainTab
+from Tabs.MembersTab import Tab2 as MembersTab
 
 
 CSV_FILE_MEMBERS =Path(__file__).resolve().parent.parent/"Data"/"members.csv"
@@ -35,14 +37,14 @@ class Edit_window_class(ctk.CTkToplevel):
 
         self.tabedit.pack(fill="both", expand=True, padx=10, pady=(10,0))
 
-        self.widtab1 = Tab1(self.tabedit.tab("Главная"))
-        self.widtab1.grid()
-        self.widtab2 = Tab2(self.tabedit.tab("Участники"),CSV_FILE_MEMBERS,fill_rows,form_file_doc)
-        self.widtab2.grid()
-        self.widtab3 = Tab3(self.tabedit.tab("Гости"),CSV_FILE_GUESTS,fill_rows,form_file_doc)
-        self.widtab3.grid()
-        self.widtab4 = Tab4(self.tabedit.tab("Бюджет"),CSV_FILE_SPENDING,fill_rows,check_value)
-        self.widtab4.grid()
+        self.widtab1 = MainTab(self.tabedit.tab("Главная"))
+
+        self.widtab2 = MembersTab(self.tabedit.tab("Участники"),CSV_FILE_MEMBERS,fill_rows,form_file_doc)
+
+        self.widtab3 = GuestsTab(self.tabedit.tab("Гости"),CSV_FILE_GUESTS,fill_rows,form_file_doc)
+
+        self.widtab4 = BudgetTab(self.tabedit.tab("Бюджет"),CSV_FILE_SPENDING,fill_rows,check_value)
+
 
 
 

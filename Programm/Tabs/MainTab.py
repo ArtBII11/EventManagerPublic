@@ -8,14 +8,16 @@ from pathlib import Path
 from Updown_choice import Up_down
 from datetime import datetime
 
-class Tab1(ctk.CTkFrame):
+class Tab1:
     def __init__(self, master):
-        super().__init__(master)
+        
+        self.master = master
 
-        self.Lable_Name = ctk.CTkLabel(self,text="Название мероприятия:",font=("Arial", 13))
+
+        self.Lable_Name = ctk.CTkLabel(self.master,text="Название мероприятия:",font=("Arial", 13))
         self.Lable_Name.grid(column=0,row=0,sticky="ew")
 
-        self.entry_name = ctk.CTkEntry(self,font=("Arial", 13),placeholder_text="Введите сюда название...")
+        self.entry_name = ctk.CTkEntry(self.master,font=("Arial", 13),placeholder_text="Введите сюда название...")
         self.entry_name.grid(column=1,row=0,sticky="ew",ipady=10,ipadx=20,pady=20,padx=(0,15),columnspan=2)
         
         # self.frame_DataTime = ctk.CTkFrame(self)
@@ -26,7 +28,7 @@ class Tab1(ctk.CTkFrame):
         # self.frame_DataTime.grid_rowconfigure(2,weight=0)
         
 
-        self.Time_Frame = ctk.CTkFrame(self)
+        self.Time_Frame = ctk.CTkFrame(self.master)
         
         self.Time_Frame.grid(column=1,row=1,pady=(20,10),padx=(7.5,0))
         self.Time_Frame.grid_columnconfigure(0, weight=2)
@@ -60,13 +62,13 @@ class Tab1(ctk.CTkFrame):
         self.TimeMin = Up_down(self.Time_Frame,MinutesList)
         self.TimeMin.grid(column=2,row=0)
 
-        self.Time_Lable = ctk.CTkLabel(self,text="Время начала мероприятия:")
+        self.Time_Lable = ctk.CTkLabel(self.master,text="Время начала мероприятия:")
         self.Time_Lable.grid(column=0,row=1,padx=(0,7.5),pady=10)
 
         
 
 
-        self.Data_Frame = ctk.CTkFrame(self)
+        self.Data_Frame = ctk.CTkFrame(self.master)
         self.Data_Frame.grid(column=0,columnspan=2,row=2,sticky="ew",pady=10)
         self.Data_Frame.grid_columnconfigure(0,weight=1)
         self.Data_Frame.grid_columnconfigure(1,weight=1)

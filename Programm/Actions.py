@@ -14,6 +14,7 @@ text_guest = ""
 text_member = ""
 
 SETTINGS_FILE =Path(__file__).resolve().parent.parent/".vscode"/"settings.json"
+
 def load_settings():
     if os.path.exists(SETTINGS_FILE):
         with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
@@ -237,9 +238,7 @@ def form_file_doc(id_button):
 
 def fill_rows(window,tree_class=None,event=None):
             if event == None:
-                print("Нет Event")
                 tree = tree_class.tree
-                print(tree)
                 columns = tree["columns"]
 
                 headers = [tree.heading(col, "text") for col in columns]
@@ -254,7 +253,6 @@ def fill_rows(window,tree_class=None,event=None):
 
 
             else:  
-                print("Есть Event")
                 tree_w = event.widget
                 selected = tree_w.selection()
                 if selected:
@@ -266,12 +264,9 @@ def fill_rows(window,tree_class=None,event=None):
                     for i in columns:
                         col = tree_w.heading(i,"text")
                         headers.append(col)
-                    print(headers)
 
                     row_info = tree_w.item(clicked_id)
                     row_values = row_info["values"]
-
-                    print(f"Полный состав: {row_values}")
 
                     win = Enter_win(window,headers,row_values)
                     window.wait_window(win)
@@ -300,8 +295,7 @@ def check_value(window,*args):
                 price = name[2]
                 spend -= (float(price)*float(quantity))
             
-            print("Потрачено:", spend)
-            print("Лимит:", limit)
+
 
             
 
@@ -313,12 +307,10 @@ def check_value(window,*args):
             elif spend<0 :
                 window.lable_budget.configure(text=f"Не хватает {round(abs(spend))} денег ")
                 window.ProgressBar_budget.set(round(limit/(limit-spend),3))
-                print(round(limit/(spend-limit),3))
                 window.ProgressBar_budget.configure(progress_color="#42B32C",fg_color="#872222")
             elif spend>0:
                 window.lable_budget.configure(text=f"В запасе на {round(spend)} денег ")
                 window.ProgressBar_budget.set(round((limit-spend)/limit,3))
-                print((spend-limit)/limit)
                 window.ProgressBar_budget.configure(progress_color="#42B32C",fg_color="#2F821E")
 
             elif spend==0:

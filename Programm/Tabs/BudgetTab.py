@@ -9,11 +9,15 @@ from Table_class import Table
 
 
 
-class Tab4(ctk.CTkFrame):
+class Tab4:
     def __init__(self, master,file_spending,fill_rows_f,check_value_f):
-        super().__init__(master)
 
-        self.frame_budget_all = ctk.CTkFrame(self)
+        self.master = master
+        self.file_spending = file_spending
+        self.fill_rows = fill_rows_f
+        self.check_value = check_value_f
+
+        self.frame_budget_all = ctk.CTkFrame(self.master)
         self.frame_budget_all.grid(row=2, column=1,sticky="sewn",columnspan=2,padx=20)
         self.frame_budget_all.grid_columnconfigure(0,weight=1)
         self.frame_budget_all.grid_columnconfigure(1,weight=2)
@@ -24,19 +28,19 @@ class Tab4(ctk.CTkFrame):
         self.tree_of_spending =Table(self.frame_budget_all,("name", "sum", "cost","ry"),
         ("Название","Количество","Цена за один","Ответственный"),
         (120,50,100,130),
-        file_spending,
+        self.file_spending,
         "Список трат",
-        fill_rows_f)
+        self.fill_rows)
                 
         self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")
-        self.tree_of_spending.TreeviewSelect(lambda event: fill_rows_f(self.master,None,event))
+        self.tree_of_spending.TreeviewSelect(lambda event: self.fill_rows(self.master,None,event))
         
         self.ProgressBar_budget= ctk.CTkProgressBar(self.frame_budget_all)
         self.ProgressBar_budget.grid(row=1,column=0,columnspan=3,sticky="ew",ipady=5,padx=2,pady=5)
 
 
         self.budget1_var= ctk.StringVar()
-        self.budget1_var.trace_add("write",lambda *args :check_value_f(self))
+        self.budget1_var.trace_add("write",lambda *args :self.check_value(self))
         self.budget1_var.set(0)
         
         

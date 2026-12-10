@@ -44,6 +44,7 @@ class Table(ctk.CTkFrame):
         self.button_c.grid(column=0,row=0)
 
         self.button_d = ctk.CTkButton(self.frame_but,text="❌ Удалить",command=self.delete_row)
+
         self.button_d.grid(column=1,row=0)
 
         for colum,header,wih in zip(columns,headers,width):
@@ -52,7 +53,7 @@ class Table(ctk.CTkFrame):
             self.tree.column(column=colum, width=wih)
 
 
-        data = self.load_data_from_csv(csv_file_I)
+        self.load_data_from_csv(csv_file_I)
 
         self.tree.grid(column=0,row=1,sticky="nsew")
 
@@ -76,11 +77,10 @@ class Table(ctk.CTkFrame):
             with open(csv_file, mode="r", encoding="utf-8-sig") as f:
                 reader = csv.reader(f, delimiter=";")
 
-                next(reader)  # Пропускаем заголовок
-
+                next(reader)  
                 for row in reader:
                     if row: 
-                        print(row) # Проверка на пустые строки
+
                         data.append(row)
 
             for item in data:
@@ -170,10 +170,8 @@ class Table(ctk.CTkFrame):
     def save_to_csv(self):
         """Перезаписывает CSV-файл всеми данными из таблицы."""
         all_data = []
-        print(f"Вся дата до:{all_data}")
         for item in self.tree.get_children():
             all_data.append(self.tree.item(item, "values"))
-        print(f"Вся дата после:{all_data}")
         with open(self.csv_file_I, "w", encoding="utf-8-sig", newline="") as f:
             writer = csv.writer(f, delimiter=";")
             writer.writerow(self.columns) # Записываем шапку
