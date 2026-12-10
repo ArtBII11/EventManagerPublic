@@ -25,7 +25,6 @@ class Edit_window_class(ctk.CTkToplevel):
         super().__init__(master)
         self.title("Event manager (Создание/Заполнение)")
         self.geometry("700x500")
-        self.resizable(False,False)
    
         self.tabedit =ctk.CTkTabview(self)
 

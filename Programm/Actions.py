@@ -117,12 +117,12 @@ def send_emails(Tab1,Tab2,Tab3):
         RECIPIENT = user_email
 
 
-        custom_text = current_text.format(
-            username = user_name,
-            meet_name = entry_name,
-            meet_time = entry_time,
-            meet_date = entry_data
-        )
+        # custom_text = current_text.format(
+        #     username = user_name,
+        #     meet_name = entry_name.get(),
+        #     meet_time = entry_time.get(),
+        #     meet_date = entry_data.get()
+        # )
         
         
         # Создание письма
@@ -132,7 +132,7 @@ def send_emails(Tab1,Tab2,Tab3):
         if current_text == "":
             content= f"Здравствуйте, {user_name}! Вы наш {sub_prex} данного мероприятия! \n Дата проведения мероприятия: {entry_data} \n Время начала его: {entry_time}."
         else:
-            content = custom_text
+            content = current_text
 
 
         msg = EmailMessage()
@@ -174,51 +174,65 @@ def send_emails(Tab1,Tab2,Tab3):
 
 
 def form_file_doc(id_button):
-  """Оптимизированная функция загрузки шаблона из .txt или .docx"""
-  global text_guest, text_member
 
-  file_path = filedialog.askopenfilename(
-      title="Выберите файл шаблона",
-      filetypes=[
-          ("Документы (*.txt, *.docx)", "*.txt *.docx"),
-          ("Текстовые файлы (*.txt)", "*.txt"),
-          ("Документы Word (*.docx)", "*.docx"),
-      ],
-  )
+    global text_guest
+    global text_member
 
-  if not file_path:
-    return
+    file_formats = [
+         ("Документы (*.txt, *.docx)", "*.txt *.docx"),
+         ("Текстовые файлы (*.txt)", "*.txt"),
+        ("Документы Word (*.docx)", "*.docx"),
+     ]
 
-  try:
-    # Читаем текст в зависимости от расширения
-    if file_path.endswith(".docx"):
-      doc = docx.Document(file_path)
-      file_text = "\n".join([p.text for p in doc.paragraphs])
-    else:
-      with open(file_path, "r", encoding="utf-8") as f:
-        file_text = f.read()
+    file_path = filedialog.askopenfilename(
+        title="Выберите файл для прикрепления",
+        filetypes=file_formats,
+     )
 
-    # Записываем в нужную глобальную переменную в зависимости от id_button
-    if id_button == "member":
-      text_member = file_text
-    elif id_button == "guest":
-      text_guest = file_text
+    if file_path:
+            
+            _, extension = os.path.splitext(file_path.lower())
 
-    # Выводим результат
-    if file_text.strip():
-      messagebox.showinfo(
-          "Успех", f"Файл прочитан! Найдено {len(file_text)} символов."
-      )
-    else:
-      messagebox.showwarning(
-          "Внимание", "Файл открыт, но текста внутри не обнаружено."
-      )
+            try:
 
-  except Exception as e:
-    messagebox.showerror(
-        "Ошибка",
-        f"Не удалось прочитать файл. Возможно, он открыт в другой программе.\nОшибка: {e}",
-    )
+                if extension == ".docx":
+                    if id_button == "member":
+                        doc = docx.Document(file_path)
+
+                        text_member = "\n".join([paragraph.text for paragraph in doc.paragraphs])
+                    elif id_button == "guest":
+                        doc = docx.Document(file_path)
+
+                        text_guest = "\n".join([paragraph.text for paragraph in doc.paragraphs])                    
+
+
+                else:
+                    if id_button =="member":
+                        with open(file_path, "r", encoding="utf-8") as f:
+                            text_member = f.read()
+                    else:
+                        with open(file_path, "r", encoding="utf-8") as f:
+                            text_guest = f.read()
+
+            
+                if text_member.strip() and id_button == "member":
+                    messagebox.showinfo(
+                        "Успех", f"Файл прочитан! Найдено {len(text_member)} символов."
+                    )
+                elif text_guest.strip() and id_button == "guest":
+                    messagebox.showinfo(
+                        "Успех", f"Файл прочитан! Найдено {len(text_guest)} символов."
+                    )
+                else:
+                    messagebox.showwarning(
+                        "Внимание", "Файл открыт, но текста внутри не обнаружено."
+                    )                
+
+            except Exception as e:
+                messagebox.showerror(
+                    "Ошибка",
+                    f"Не удалось прочитать файл. Возможно, он открыт в другой программе.\nОшибка: {e}",
+                )
 
 
 def fill_rows(window,tree_class=None,event=None):
