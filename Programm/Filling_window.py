@@ -13,6 +13,7 @@ class Enter_win(ctk.CTkToplevel):
             
             self.tree_class = tree
             self.tree = self.tree_class.tree
+            
 
             win_width = 500
             win_height = 200

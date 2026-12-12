@@ -41,7 +41,7 @@ class Tab3 :
 
         self.tree_of_guests.grid(column=1,row=0,padx=10,pady=5,ipadx=40,sticky="nsew")
 
-        self.tree_of_guests.TreeviewSelect(lambda event: self.fill_rows(self.master,None,event))
+        self.tree_of_guests.TreeviewSelect(lambda event: self.fill_rows(self.master,self.tree_of_guests,event))
 
         self.btn_form_guest = ctk.CTkButton(self.master,
                                             text="📑 Прикрепить шаблон гостя",

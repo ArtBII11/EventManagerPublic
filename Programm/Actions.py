@@ -258,6 +258,7 @@ def form_file_doc(id_button,action=None):
 
 def fill_rows(window,tree_class=None,event=None):
             if event == None:
+                print(tree_class)
                 tree = tree_class
 
                 win = Enter_win(window,tree,"Создание")
@@ -273,12 +274,11 @@ def fill_rows(window,tree_class=None,event=None):
                 selected = tree_w.selection()
                 if selected:
                     clicked_id = selected[0]
-                    
 
                     row_info = tree_w.item(clicked_id)
                     row_values = row_info["values"]
 
-                    win = Enter_win(window,tree_w,"Изменение",row_values)
+                    win = Enter_win(window,tree_class,"Изменение",row_values)
                     window.wait_window(win)
 
                     if win.result:
