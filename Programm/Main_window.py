@@ -3,7 +3,7 @@ from pathlib import Path
 
 from Table_class import Table
 from Edit_window import *
-from Actions import *
+
 
 CSV_FILE_MEETTINGS = Path(__file__).resolve().parent.parent / "Data" / "meetings.csv"
 

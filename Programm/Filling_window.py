@@ -5,12 +5,14 @@ class Enter_win(ctk.CTkToplevel):
     #,on_save=None
     #self.clicked_id=clicked_id
     #self.on_save = on_save
-    def __init__(self,master,headers,data=None):
+    def __init__(self,master,tree,text,data=None):
             
             super().__init__(master)
-            self.title("Event manager (Создание/Заполнение)")
             
+            self.title(f"Event manager ({text})")
             
+            self.tree_class = tree
+            self.tree = self.tree_class.tree
 
             win_width = 500
             win_height = 200
@@ -25,6 +27,12 @@ class Enter_win(ctk.CTkToplevel):
             self.grab_set()
 
             self.result = None
+
+            self.columns = self.tree["columns"]
+            headers = []
+            for i in self.columns:
+                col = self.tree.heading(i,"text")
+                headers.append(col)
             
             self.headers = headers
             self.data = data
@@ -40,14 +48,14 @@ class Enter_win(ctk.CTkToplevel):
 
             frame_entry.grid(column=1,row=1)
 
-            frame_entry.grid_columnconfigure(0, weight=1)  
-            frame_entry.grid_columnconfigure(1, weight=1) 
-            frame_entry.grid_columnconfigure(2, weight=1) 
-            frame_entry.grid_rowconfigure(0,weight=1) 
-            frame_entry.grid_rowconfigure(1,weight=1)
-            frame_entry.grid_rowconfigure(2,weight=1)
-            frame_entry.grid_rowconfigure(3,weight=1)
-            frame_entry.grid_rowconfigure(4,weight=1)
+            # frame_entry.grid_columnconfigure(0, weight=1) 
+            # frame_entry.grid_columnconfigure(1, weight=1) 
+            # frame_entry.grid_columnconfigure(2, weight=1) 
+            # frame_entry.grid_rowconfigure(0,weight=1) 
+            # frame_entry.grid_rowconfigure(1,weight=1) 
+            # frame_entry.grid_rowconfigure(2,weight=1) 
+            # frame_entry.grid_rowconfigure(3,weight=1) 
+            # frame_entry.grid_rowconfigure(4,weight=1) 
 
             self.entries = []
 
@@ -74,11 +82,12 @@ class Enter_win(ctk.CTkToplevel):
             self.button = ctk.CTkButton(self,text="Сохранить",command=self.save)
             self.button.grid(column=1,row=2)
 
-            self.Text = ctk.CTkLabel(self,text="Редактируется строка из таблицы")
-            self.Text.grid(column=1,row=0)
+            self.Text_Lable = ctk.CTkLabel(self,text=f"Редактируется строка из таблицы {self.tree_class.text}")
+            self.Text_Lable.grid(column=1,row=0)
             
 
     def save(self):
+
         values = []
         for i in self.entries:
             values.append(i.get())
@@ -90,12 +99,10 @@ class Enter_win(ctk.CTkToplevel):
         for i, head in enumerate(self.headers):
             val = values[i].strip()
             head_lower = head.lower()
+            print(head_lower)
 
-      # Проверяем, является ли текущее поле числовым по вашим ключам или русским названиям
-            is_number_field = head_lower in ["sum", "cost"] or any( kw in head_lower for kw in ["количество","цена за один",])
-
-            if is_number_field:
-                 if val:  # Если поле заполнено, проверяем на число
+            if head_lower=="стоимость траты":
+                 if val:
                     try:
                         float(val)
                     except ValueError:

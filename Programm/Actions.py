@@ -6,14 +6,34 @@ from tkinter import filedialog
 import docx
 import json
 from pathlib import Path
+import mimetypes
 
 from Filling_window import Enter_win
+# from Edit_window import Edit_window_class
 
 
-text_guest = ""
-text_member = ""
 
 SETTINGS_FILE =Path(__file__).resolve().parent.parent/".vscode"/"settings.json"
+
+
+class Files:
+    def __init__(self):
+        self.text_guest = "" 
+        self.text_member = ""
+
+        self.attached_file_guest = None
+        self.types_g = None
+        self.name_g = None
+
+        self.attached_file_member = None
+        self.types_m = None
+        self.name_m = None
+
+Send_files = Files()
+
+
+
+
 
 def load_settings():
     if os.path.exists(SETTINGS_FILE):
@@ -27,9 +47,11 @@ def load_settings():
 
 
 
+
 def send_emails(Tab1,Tab2,Tab3):
-    global text_member
-    global text_guest
+
+    text_member = Send_files.text_member
+    text_guest = Send_files.text_guest
 
     entry_name = Tab1.get_name()
     entry_time = Tab1.get_time()
@@ -45,15 +67,15 @@ def send_emails(Tab1,Tab2,Tab3):
 
     all_errors = []    
 
-    if not all_items_members:
-        messagebox.showwarning("Внимание", "Список участникоы пуст!")
-        return
-    elif not all_items_guests:
-        messagebox.showwarning("Внимание", "Список гостей пуст!")
-        return
-    elif not all_items_guests and not all_items_members:
-        messagebox.showwarning("Внимание", "Все списки гостей и участников пустые.")
-        return
+    # if not all_items_members:
+    #     messagebox.showwarning("Внимание", "Список участников пуст!")
+    #     return
+    # elif not all_items_guests:
+    #     messagebox.showwarning("Внимание", "Список гостей пуст!")
+    #     return
+    # elif not all_items_guests and not all_items_members:
+    #     messagebox.showwarning("Внимание", "Все списки гостей и участников пустые!")
+    #     return
 
     sent_count = 0
 
@@ -62,35 +84,7 @@ def send_emails(Tab1,Tab2,Tab3):
     for item in all_items_members:
         all_items.append((item,"member",tree_of_members))
     for item in all_items_guests:
-            all_items.append((item,"guest",tree_of_guest))
-
-    for item,role,tree in all_items:
-
-        values = tree.item(item, "values")
-        if len(values)<2:
-            continue
-
-        user_name = values[0]
-        user_email = values[1]
-
-    if not all_items_members:
-        messagebox.showwarning("Внимание", "Список участникоы пуст!")
-        return
-    elif not all_items_guests:
-        messagebox.showwarning("Внимание", "Список гостей пуст!")
-        return
-    elif not all_items_guests and not all_items_members:
-        messagebox.showwarning("Внимание", "Все списки гостей и участников пустые.")
-        return
-
-    sent_count = 0
-
-    all_items = []
-
-    for item in all_items_members:
-        all_items.append((item,"member",tree_of_members))
-    for item in all_items_guests:
-            all_items.append((item,"guest",tree_of_guest))
+        all_items.append((item,"guest",tree_of_guest))
 
 
     for item,role,tree in all_items:
@@ -118,22 +112,23 @@ def send_emails(Tab1,Tab2,Tab3):
         RECIPIENT = user_email
 
 
-        # custom_text = current_text.format(
-        #     username = user_name,
-        #     meet_name = entry_name.get(),
-        #     meet_time = entry_time.get(),
-        #     meet_date = entry_data.get()
-        # )
+        custom_text = current_text.format(
+            username = user_name,
+            meet_name = entry_name,
+            meet_time = entry_time,
+            meet_date = entry_data
+
+        )
         
         
         # Создание письма
 
 
         
-        if current_text == "":
+        if current_text == None:
             content= f"Здравствуйте, {user_name}! Вы наш {sub_prex} данного мероприятия! \n Дата проведения мероприятия: {entry_data} \n Время начала его: {entry_time}."
         else:
-            content = current_text
+            content = custom_text
 
 
         msg = EmailMessage()
@@ -141,9 +136,15 @@ def send_emails(Tab1,Tab2,Tab3):
         msg["From"] = SENDER
         msg["To"] = RECIPIENT
 
-        
-        
         msg.set_content(content)
+
+        msg.add_attachment(
+                        Send_files.attached_file_member,
+                        maintype=Send_files.types_m[0],
+                        subtype=Send_files.types_m[1],
+                        filename=Send_files.name_m )
+        
+        
 
         try:
             with smtplib.SMTP_SSL("smtp.yandex.ru", 465) as server:
@@ -171,13 +172,37 @@ def send_emails(Tab1,Tab2,Tab3):
 
 
 
+def attach_files():
+
+    file_formats = [
+             ("Все файлы" ,"*.*")
+         ]
+    
+    file_path = filedialog.askopenfilename(
+        title="Выберите файл для прикрепления",
+        filetypes=file_formats
+        )
+    if file_path:
+        name = os.path.basename(file_path)
+        Send_files.name_m = name
+
+        ctype, encoding = mimetypes.guess_type(file_path)
+        if ctype is None or encoding is not None:
+            ctype = 'application/octet-stream' 
+        types = ctype.split('/', 1)
+        Send_files.types_m = types
+        print(Send_files.types_m)
+
+        with open(file_path, 'rb') as fp: # Открываем файл и сохраням его в бинарном виде для отправки!!1
+            file_data = fp.read()
+            Send_files.attached_file_member = file_data # Куда мы сохраняем
+
+    
 
 
+def form_file_doc(id_button,action=None):
 
-def form_file_doc(id_button):
-
-    global text_guest
-    global text_member
+    
 
     file_formats = [
          ("Документы (*.txt, *.docx)", "*.txt *.docx"),
@@ -186,13 +211,13 @@ def form_file_doc(id_button):
      ]
 
     file_path = filedialog.askopenfilename(
-        title="Выберите файл для прикрепления",
-        filetypes=file_formats,
+        title="Выберите файл для шаблона",
+        filetypes=file_formats
      )
 
     if file_path:
             
-            _, extension = os.path.splitext(file_path.lower())
+            name, extension = os.path.splitext(file_path.lower())
 
             try:
 
@@ -201,50 +226,41 @@ def form_file_doc(id_button):
                         doc = docx.Document(file_path)
 
                         text_member = "\n".join([paragraph.text for paragraph in doc.paragraphs])
+                        Send_files.text_member = text_member 
                     elif id_button == "guest":
                         doc = docx.Document(file_path)
 
                         text_guest = "\n".join([paragraph.text for paragraph in doc.paragraphs])                    
-
+                        Send_files.text_guest = text_guest
 
                 else:
                     if id_button =="member":
                         with open(file_path, "r", encoding="utf-8") as f:
                             text_member = f.read()
+                            Send_files.text_member = text_member 
                     else:
                         with open(file_path, "r", encoding="utf-8") as f:
                             text_guest = f.read()
+                            Send_files.text_guest = text_guest
 
-            
-                if text_member.strip() and id_button == "member":
-                    messagebox.showinfo(
-                        "Успех", f"Файл прочитан! Найдено {len(text_member)} символов."
-                    )
-                elif text_guest.strip() and id_button == "guest":
-                    messagebox.showinfo(
-                        "Успех", f"Файл прочитан! Найдено {len(text_guest)} символов."
-                    )
-                else:
-                    messagebox.showwarning(
-                        "Внимание", "Файл открыт, но текста внутри не обнаружено."
-                    )                
+                
+                             
 
             except Exception as e:
                 messagebox.showerror(
                     "Ошибка",
-                    f"Не удалось прочитать файл. Возможно, он открыт в другой программе.\nОшибка: {e}",
+                    f"Не удалось прочитать файл \n Ошибка: {e}",
                 )
+    if action:
+        print("ДААА")
+        action()
 
 
 def fill_rows(window,tree_class=None,event=None):
             if event == None:
-                tree = tree_class.tree
-                columns = tree["columns"]
+                tree = tree_class
 
-                headers = [tree.heading(col, "text") for col in columns]
-
-                row_values = None
-                win = Enter_win(window,headers,row_values)
+                win = Enter_win(window,tree,"Создание")
                 window.wait_window(win)
 
                 if win.result:
@@ -257,24 +273,19 @@ def fill_rows(window,tree_class=None,event=None):
                 selected = tree_w.selection()
                 if selected:
                     clicked_id = selected[0]
-                
-                    columns = tree_w["columns"]
-
-                    headers = []
-                    for i in columns:
-                        col = tree_w.heading(i,"text")
-                        headers.append(col)
+                    
 
                     row_info = tree_w.item(clicked_id)
                     row_values = row_info["values"]
 
-                    win = Enter_win(window,headers,row_values)
+                    win = Enter_win(window,tree_w,"Изменение",row_values)
                     window.wait_window(win)
 
                     if win.result:
                         tree_w.master.save_row(win.result,clicked_id)
                 else:
                     return
+
 
 def check_value(window,*args):
         try:
@@ -286,14 +297,16 @@ def check_value(window,*args):
 
             all_data_spending = window.tree_of_spending.tree.get_children()
 
+
             spend = limit
 
-            for i in range(0,len(window.tree_of_spending.tree.get_children())):
+            for i in range(0,len(all_data_spending)):
                 fh = all_data_spending[i]
-                name = window.tree_of_spending.tree.item(fh)["values"]
-                quantity = name[1]
-                price = name[2]
-                spend -= (float(price)*float(quantity))
+
+                values = window.tree_of_spending.tree.item(fh)["values"]
+                price = values[1]
+                
+                spend -= float(price) 
             
 
 

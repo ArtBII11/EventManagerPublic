@@ -9,23 +9,25 @@ from Updown_choice import Up_down
 from datetime import datetime
 
 class Tab1:
-    def __init__(self, master):
+    def __init__(self, master,update_action_f):
         
         self.master = master
-
+        self.update_action = update_action_f
 
         self.Lable_Name = ctk.CTkLabel(self.master,text="Название мероприятия:",font=("Arial", 13))
         self.Lable_Name.grid(column=0,row=0,sticky="ew")
 
         self.entry_name = ctk.CTkEntry(self.master,font=("Arial", 13),placeholder_text="Введите сюда название...")
         self.entry_name.grid(column=1,row=0,sticky="ew",ipady=10,ipadx=20,pady=20,padx=(0,15),columnspan=2)
-        
+
+        self.entry_name.bind("<KeyRelease>", lambda event: self.update_action())
         # self.frame_DataTime = ctk.CTkFrame(self)
         # self.frame_DataTime.grid(column=1,row=1,sticky="ns",pady=(60,60),padx=0,columnspan=2) # <<--- Фрейм соединяющий дату и время
         
         # self.frame_DataTime.grid_rowconfigure(0,weight=0)
         # self.frame_DataTime.grid_rowconfigure(1,weight=1) # <<--- Настройка фрейма соединяющий дату и время
         # self.frame_DataTime.grid_rowconfigure(2,weight=0)
+        
         
 
         self.Time_Frame = ctk.CTkFrame(self.master)
@@ -93,6 +95,8 @@ class Tab1:
 
         self.LableDay = ctk.CTkLabel(self.Data_Frame,text="День:")
         self.LableDay.grid(column=0,row=2)
+
+        
 
     def get_time(self):
         time = f"{self.TimeHour.get_info()}:{self.TimeMin.get_info()}"

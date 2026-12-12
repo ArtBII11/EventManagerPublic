@@ -5,8 +5,10 @@ import customtkinter as ctk
 from tkinter import messagebox
 
 class Table(ctk.CTkFrame):
-    def __init__(self,master,columns,headers,width,csv_file_I, name_lable = str,ac_creat=None):
+    def __init__(self,master,columns,headers,width,csv_file_I, name_lable="",ac_creat=None,update_action=None):
         super().__init__(master)
+
+        self.update_action = update_action
 
         self.csv_file_I = csv_file_I
 
@@ -29,7 +31,8 @@ class Table(ctk.CTkFrame):
 
         self.scrollbar.grid(column=1,row=1,sticky="w")
 
-        self.text_name = ctk.CTkLabel(self,text=name_lable)
+        self.text = name_lable
+        self.text_name = ctk.CTkLabel(self,text=self.text)
         self.text_name.grid(column=0,row=0, sticky="ew")
 
         self.frame_but = ctk.CTkFrame(self)
@@ -39,7 +42,7 @@ class Table(ctk.CTkFrame):
 
         self.button_c = ctk.CTkButton(self.frame_but,text="➕ Создать",)
 
-        self.button_c.configure(command=lambda: ac_creat(self.master,self))
+        self.button_c.configure(command=self.save_row)
 
         self.button_c.grid(column=0,row=0)
 
@@ -162,23 +165,25 @@ class Table(ctk.CTkFrame):
             style.map("Treeview.Heading", 
                 background=[('active', "#2285d2")])
 
-    def save_row(self, values,item):
-        """Добавляет строку в таблицу И сразу сохраняет в файл."""
-        self.tree.item(item=item,value=values)
-        self.save_to_csv() 
+    def save_row(self):
+        if self.ac_creat:
+            self.ac_creat(self.master,self)
+        if self.update_action:
+            self.update_action()
+        
         
     def save_to_csv(self):
-        """Перезаписывает CSV-файл всеми данными из таблицы."""
         all_data = []
         for item in self.tree.get_children():
             all_data.append(self.tree.item(item, "values"))
         with open(self.csv_file_I, "w", encoding="utf-8-sig", newline="") as f:
             writer = csv.writer(f, delimiter=";")
-            writer.writerow(self.columns) # Записываем шапку
-            writer.writerows(all_data)    # Записываем строки
+            writer.writerow(self.columns) 
+            writer.writerows(all_data)  
 
     def delete_row(self):
         selected = self.tree.selection()
+        
 
         if not selected:
             messagebox.showwarning("Внимание!","Выделите строку для удаления!")
@@ -188,8 +193,11 @@ class Table(ctk.CTkFrame):
             for item in  selected:
                 self.tree.delete(item)
             self.save_to_csv()
+            self.update_action()
+
+        
 
     def create_row(self,values):
-
         self.tree.insert("", "end", values=values)
         self.save_to_csv()
+        self.update_action()
