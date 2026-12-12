@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import os
 import smtplib
 from email.message import EmailMessage
@@ -7,6 +9,7 @@ import docx
 import json
 from pathlib import Path
 import mimetypes
+import time, random
 
 from Filling_window import Enter_win
 # from Edit_window import Edit_window_class
@@ -14,7 +17,7 @@ from Filling_window import Enter_win
 
 
 SETTINGS_FILE =Path(__file__).resolve().parent.parent/".vscode"/"settings.json"
-
+ERROR_FOLDER = Path(__file__).resolve().parent.parent/"Errors"
 
 class Files:
     def __init__(self):
@@ -48,8 +51,12 @@ def load_settings():
 
 
 
-def send_emails(Tab1,Tab2,Tab3):
-
+def send_emails(window,Tab1,Tab2,Tab3):
+    window.Progress_sent.configure(progress_color="#207434")
+    window.Progress_sent.set(0)
+    window.update()
+    
+    window.Progress_sent.set(0)
     text_member = Send_files.text_member
     text_guest = Send_files.text_guest
 
@@ -86,8 +93,8 @@ def send_emails(Tab1,Tab2,Tab3):
     for item in all_items_guests:
         all_items.append((item,"guest",tree_of_guest))
 
-
-    for item,role,tree in all_items:
+    
+    for index,(item,role,tree) in enumerate(all_items):
         values = tree.item(item, "values")
         if len(values)<2:
             continue
@@ -138,19 +145,22 @@ def send_emails(Tab1,Tab2,Tab3):
 
         msg.set_content(content)
 
-        msg.add_attachment(
-                        Send_files.attached_file_member,
-                        maintype=Send_files.types_m[0],
-                        subtype=Send_files.types_m[1],
-                        filename=Send_files.name_m )
+        if bool(Send_files.attached_file_member):
+            msg.add_attachment(
+                            Send_files.attached_file_member,
+                            maintype=Send_files.types_m[0],
+                            subtype=Send_files.types_m[1],
+                            filename=Send_files.name_m )
         
         
 
         try:
             with smtplib.SMTP_SSL("smtp.yandex.ru", 465) as server:
+                server.ehlo()
                 server.set_debuglevel(1) 
                 server.login(SENDER, PASSWORD)
                 server.send_message(msg)
+                time.sleep(random.uniform(2, 5))
 
             print(f"Письмо для {user_name} успешно отправлено!")
             sent_count += 1  
@@ -159,17 +169,36 @@ def send_emails(Tab1,Tab2,Tab3):
             print(f"Произошла ошибка при отправке на {user_email}: {error}")
             all_errors.append((user_email,error))
 
+        
+        window.Progress_sent.set((index+1)/len(all_items))
+        window.update()
+        time.sleep(0.1)
+
     if len(all_errors) > 0:
         answer = messagebox.askyesno(
             "Ошибка","Произошли ошибки при отправке \n Открыть log ошибок?")
         if answer:
-            print(all_errors)
+            error_path = ERROR_FOLDER / "send_errors.txt"
+            with open(error_path, "w", encoding="utf-8") as f:
+                for email, error in all_errors:
+                    f.write(f"{email}: {error}\n")
+            open_file(error_path)
+        window.Progress_sent.configure(progress_color="#2b2b2b")
         
     if sent_count > 0:
         messagebox.showinfo(
             "Рассылка завершена",
             f"Успешно отправлено писем: {sent_count}.",)
+        window.Progress_sent.configure(progress_color="#2b2b2b")
 
+
+def open_file(path):
+    if sys.platform == "win32":
+        os.startfile(path)
+    elif sys.platform == "darwin": # macOS
+        subprocess.call(["open", path])
+    else: # Linux
+        subprocess.call(["xdg-open", path])
 
 
 def attach_files():

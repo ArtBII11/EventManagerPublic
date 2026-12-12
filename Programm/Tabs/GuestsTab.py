@@ -48,7 +48,7 @@ class Tab3 :
                                             command=lambda:self.form_file_doc("guest",self.update_action),
                                             font=("Arial", 12, "bold"))
         
-        self.btn_form_guest.grid(column=1, row=1, pady=15,padx=5, ipady=10)
+        self.btn_form_guest.grid(column=1, row=1, pady=(10,5),padx=5, ipady=10)
 
         
 

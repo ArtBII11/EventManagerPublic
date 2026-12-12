@@ -25,8 +25,9 @@ class Edit_window_class(ctk.CTk):
     
     def __init__(self):
         super().__init__()
-        self.title("Event manager (Создание/Заполнение)")
-        self.geometry("700x500")
+        self.title("Event manager")
+        self.geometry("730x500")
+        self.resizable(False,False)
    
         self.tabedit =ctk.CTkTabview(self)
 
@@ -45,18 +46,28 @@ class Edit_window_class(ctk.CTk):
 
         self.widtab4 = BudgetTab(self.tabedit.tab("Бюджет"),CSV_FILE_SPENDING,fill_rows,check_value,self.update_status)
 
-        
+
         
 
         self.FrameStatus = ctk.CTkFrame(self)
         self.FrameStatus.pack(ipady=10)
 
+
+        self.Progress_sent = ctk.CTkProgressBar(self.FrameStatus,height=20,
+                                                progress_color="#2b2b2b",
+                                                bg_color="#2b2b2b",
+                                                corner_radius=10,
+                                                width=300)
+        self.Progress_sent.set(1)
+        self.Progress_sent.pack()
+
         self.TextStatus = ctk.CTkLabel(self.FrameStatus ,corner_radius=8, border_width=2)
         self.TextStatus.pack(side="left",padx=(10,5),pady=10)
-
+        
         self.btn_send = ctk.CTkButton(
-            self.FrameStatus, text="Разослать всем пользователям", command=lambda: send_emails(self.widtab1,self.widtab2,self.widtab3),font=("Arial", 12, "bold"))
+            self.FrameStatus, text="Разослать всем пользователям", command=lambda: send_emails(self,self.widtab1,self.widtab2,self.widtab3),font=("Arial", 12, "bold"))
         self.btn_send.pack(side="right",padx=(5,10),pady=10)
+
 
         
         self.update_status()
