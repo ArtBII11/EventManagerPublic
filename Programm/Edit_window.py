@@ -21,10 +21,10 @@ CSV_FILE_GUESTS = Path(__file__).resolve().parent.parent/"Data"/"guests.csv"
 CSV_FILE_SPENDING =Path(__file__).resolve().parent.parent/"Data"/"spending.csv"
 
 
-class Edit_window_class(ctk.CTkToplevel):
+class Edit_window_class(ctk.CTk):
     
-    def __init__(self,master):
-        super().__init__(master)
+    def __init__(self):
+        super().__init__()
         self.title("Event manager (Создание/Заполнение)")
         self.geometry("700x500")
    
@@ -45,8 +45,8 @@ class Edit_window_class(ctk.CTkToplevel):
 
         self.widtab4 = BudgetTab(self.tabedit.tab("Бюджет"),CSV_FILE_SPENDING,fill_rows,check_value,self.update_status)
 
-
-
+        
+        
 
         self.FrameStatus = ctk.CTkFrame(self)
         self.FrameStatus.pack(ipady=10)
@@ -57,10 +57,8 @@ class Edit_window_class(ctk.CTkToplevel):
         self.btn_send = ctk.CTkButton(
             self.FrameStatus, text="Разослать всем пользователям", command=lambda: send_emails(self.widtab1,self.widtab2,self.widtab3),font=("Arial", 12, "bold"))
         self.btn_send.pack(side="right",padx=(5,10),pady=10)
-    
 
-        self.protocol("WM_DELETE_WINDOW", self.on_close)
-
+        
         self.update_status()
 
 
@@ -103,16 +101,16 @@ class Edit_window_class(ctk.CTkToplevel):
         
 
 
-
     
     def on_close(self):
-        self.master.deiconify()  
         self.destroy()
 
 
     def load_data_from_csv(self,csv_file):
         if not os.path.exists(csv_file):
-            self.create_test_csv(csv_file)
+            print("Нет CSV файла!")
+            return
+            # self.create_test_csv(csv_file)
 
         data = []
         try:
@@ -152,3 +150,7 @@ class Edit_window_class(ctk.CTkToplevel):
     #     with open(csv_file, mode="w", encoding="utf-8-sig", newline="") as f:
     #         writer = csv.writer(f, delimiter=";")
     #         writer.writerows(test_data)
+
+
+root = Edit_window_class()
+root.mainloop()

@@ -36,6 +36,8 @@ class Tab2:
 
         self.tree_of_members.TreeviewSelect(lambda event: self.fill_rows(self.master,None,event))
 
+        self.tree_of_members.change_theme()
+
         self.frame_but = ctk.CTkFrame(self.master)
         self.frame_but.grid(column=0,row=1,pady=5,padx=5)
 
