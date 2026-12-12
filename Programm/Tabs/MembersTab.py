@@ -43,12 +43,12 @@ class Tab2:
         self.frame_but.grid(column=1,row=1,pady=5,padx=5)
 
         self.btn_form_member = ctk.CTkButton(self.frame_but,text="📑 Прикрепить шаблон участника",
-                                             command=lambda:(self.form_file_doc("member",self.update_action)),
+                                             command=lambda:(self.form_file_doc("member",self.update_action,self.btn_form_member)),
                                              font=("Arial", 12, "bold"))
         
         self.btn_form_member.grid(column=0, row=0,ipady=10)
 
-        self.btn_of_attach = ctk.CTkButton(self.frame_but,text="📑 Вложить сценарий",font=("Arial", 12, "bold"),command=self.attach_file)
+        self.btn_of_attach = ctk.CTkButton(self.frame_but,text="📑 Вложить сценарий",font=("Arial", 12, "bold"),command=lambda:self.attach_file(self.btn_of_attach))
         self.btn_of_attach.grid(column=1,row=0,ipady=10)
 
 

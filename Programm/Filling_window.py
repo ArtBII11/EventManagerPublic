@@ -18,10 +18,7 @@ class Enter_win(ctk.CTkToplevel):
             win_width = 500
             win_height = 200
 
-            x = master.winfo_rootx() + (master.winfo_width() // 2) - (win_width // 2)
-            y = master.winfo_rooty() + (master.winfo_height() // 2) - (win_height // 2)
-
-            self.geometry(f"{win_width}x{win_height}+{x}+{y}")
+            self.geometry(f"{win_width}x{win_height}")
             self.resizable(False,False)
 
             self.transient(master)

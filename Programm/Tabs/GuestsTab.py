@@ -27,8 +27,6 @@ class Tab3 :
         self.master.grid_columnconfigure(0, weight=1)
         self.master.grid_columnconfigure(1, weight=2)
         self.master.grid_columnconfigure(2, weight=1) 
-        # self.master.grid_columnconfigure(0, weight=2)
-        # self.master.grid_columnconfigure(1, weight=3)
 
         self.tree_of_guests = Table(self.master,
                                     ("name", "email"),
@@ -45,7 +43,7 @@ class Tab3 :
 
         self.btn_form_guest = ctk.CTkButton(self.master,
                                             text="📑 Прикрепить шаблон гостя",
-                                            command=lambda:self.form_file_doc("guest",self.update_action),
+                                            command=lambda:self.form_file_doc("guest",self.update_action,self.btn_form_guest),
                                             font=("Arial", 12, "bold"))
         
         self.btn_form_guest.grid(column=1, row=1, pady=(10,5),padx=5, ipady=10)

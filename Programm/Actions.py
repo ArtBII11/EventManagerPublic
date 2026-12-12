@@ -201,7 +201,7 @@ def open_file(path):
         subprocess.call(["xdg-open", path])
 
 
-def attach_files():
+def attach_files(button):
 
     file_formats = [
              ("Все файлы" ,"*.*")
@@ -225,11 +225,12 @@ def attach_files():
         with open(file_path, 'rb') as fp: # Открываем файл и сохраням его в бинарном виде для отправки!!1
             file_data = fp.read()
             Send_files.attached_file_member = file_data # Куда мы сохраняем
+        button.configure(text=f"Файл {name} прикреплён")
 
     
 
 
-def form_file_doc(id_button,action=None):
+def form_file_doc(id_button,action=None,button=None):
 
     
 
@@ -246,7 +247,7 @@ def form_file_doc(id_button,action=None):
 
     if file_path:
             
-            name, extension = os.path.splitext(file_path.lower())
+            other, extension = os.path.splitext(file_path.lower())
 
             try:
 
@@ -272,7 +273,8 @@ def form_file_doc(id_button,action=None):
                             text_guest = f.read()
                             Send_files.text_guest = text_guest
 
-                
+                name=os.path.basename(file_path)
+                button.configure(text=f"Шаблон {name} прикреплён")
                              
 
             except Exception as e:

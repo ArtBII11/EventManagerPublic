@@ -14,11 +14,15 @@ class Tab1:
         self.master = master
         self.update_action = update_action_f
 
+
+        self.master.grid_columnconfigure(0,weight=1)
+        self.master.grid_columnconfigure(1,weight=2)
+
         self.Lable_Name = ctk.CTkLabel(self.master,text="Название мероприятия:",font=("Arial", 13))
         self.Lable_Name.grid(column=0,row=0,sticky="ew")
 
         self.entry_name = ctk.CTkEntry(self.master,font=("Arial", 13),placeholder_text="Введите сюда название...")
-        self.entry_name.grid(column=1,row=0,sticky="ew",ipady=10,ipadx=20,pady=20,padx=(0,15),columnspan=2)
+        self.entry_name.grid(column=1,row=0,sticky="ew",ipady=10,pady=20,padx=(0,15),columnspan=3)
 
         self.entry_name.bind("<KeyRelease>", lambda event: self.update_action())
         # self.frame_DataTime = ctk.CTkFrame(self)
@@ -31,50 +35,39 @@ class Tab1:
         
 
         self.Time_Frame = ctk.CTkFrame(self.master)
-        
-        self.Time_Frame.grid(column=1,row=1,pady=(20,10),padx=(7.5,0))
-        self.Time_Frame.grid_columnconfigure(0, weight=2)
-        self.Time_Frame.grid_columnconfigure(2,weight=1)
-        self.Time_Frame.grid_columnconfigure(3,weight=2)
+
+        self.Time_Frame.grid_columnconfigure(0, weight=1)
+        self.Time_Frame.grid_columnconfigure(1,weight=1)
+
+        self.Time_Frame.grid(column=1,row=1,pady=(20,10),padx=(7.5,0),columnspan=2)
+
 
 
         self.Lable_o = ctk.CTkLabel(self.Time_Frame,text=":",font=("Arial",25))
-        self.Lable_o.grid(column=1,row=0)
+        self.Lable_o.grid(column=1,row=1)
+     
+        self.TimeHour = Up_down(self.Time_Frame,[f"{h:02d}" for h in range(0,13)])
+        self.TimeHour.grid(column=0,row=1)
 
-        HourList=["00", "01", "02", "03", "04", "05",
-            "06", "07", "08", "09", "10", "11",
-            "12", "13", "14", "15", "16", "17",
-            "18", "19", "20", "21", "22", "23",
-            "24"]
+        self.TimeMin = Up_down(self.Time_Frame,[f"{m:02d}" for m in range(0,60)])
+        self.TimeMin.grid(column=2,row=1)
 
-        MinutesList = [
-            "00", "01", "02", "03", "04", "05", "06", "07", "08", "09",
-            "10", "11", "12", "13", "14", "15", "16", "17", "18", "19",
-            "20", "21", "22", "23", "24", "25", "26", "27", "28", "29",
-            "30", "31", "32", "33", "34", "35", "36", "37", "38", "39",
-            "40", "41", "42", "43", "44", "45", "46", "47", "48", "49",
-            "50", "51", "52", "53", "54", "55", "56", "57", "58", "59"
-        ]
-
-
-        
-        self.TimeHour = Up_down(self.Time_Frame,HourList)
-        self.TimeHour.grid(column=0,row=0)
-
-        self.TimeMin = Up_down(self.Time_Frame,MinutesList)
-        self.TimeMin.grid(column=2,row=0)
-
-        self.Time_Lable = ctk.CTkLabel(self.master,text="Время начала мероприятия:")
-        self.Time_Lable.grid(column=0,row=1,padx=(0,7.5),pady=10)
+        self.Time_Lable = ctk.CTkLabel(self.Time_Frame,text="Время начала мероприятия:")
+        self.Time_Lable.grid(column=0,row=0,columnspan=3,padx=(0,7.5),pady=10,sticky="ewsn")
 
         
 
 
         self.Data_Frame = ctk.CTkFrame(self.master)
-        self.Data_Frame.grid(column=0,columnspan=2,row=2,sticky="ew",pady=10)
+        self.Data_Frame.grid(column=0,row=1,sticky="ewns",pady=10,ipady=50,ipadx=70)
         self.Data_Frame.grid_columnconfigure(0,weight=1)
         self.Data_Frame.grid_columnconfigure(1,weight=1)
+        self.Data_Frame.grid_rowconfigure(0,weight=1)
+        self.Data_Frame.grid_rowconfigure(1,weight=1)
+        self.Data_Frame.grid_rowconfigure(2,weight=1)
 
+
+        
 
         current_year = datetime.now().year  
 
@@ -84,7 +77,7 @@ class Tab1:
         self.LableYear = ctk.CTkLabel(self.Data_Frame,text="Год:")
         self.LableYear.grid(column=0,row=0)
 
-        self.MonthBox = ctk.CTkComboBox(self.Data_Frame,values=[f"{d:02d}" for d in range(1, 13)])
+        self.MonthBox = ctk.CTkComboBox(self.Data_Frame,values=[f"{d:02d}" for d in range(1, 13)])# Это специальный for при котором если символ в типе deciminal , если d<9 ,то 09
         self.MonthBox.grid(column=1,row=1)
 
         self.LableMonth = ctk.CTkLabel(self.Data_Frame,text="Месяц:")
