@@ -1,5 +1,5 @@
 venv/
 __pycache__/
 *.db
-.vscode/
+Sender_data/settings.json
 Test_Files/
