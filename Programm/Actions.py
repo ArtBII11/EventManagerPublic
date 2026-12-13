@@ -19,6 +19,10 @@ from Filling_window import Enter_win
 SETTINGS_FILE =Path(__file__).resolve().parent.parent/".vscode"/"settings.json"
 ERROR_FOLDER = Path(__file__).resolve().parent.parent/"Errors"
 
+
+if not os.path.exists(ERROR_FOLDER):
+    os.makedirs(ERROR_FOLDER)
+
 class Files:
     def __init__(self):
         self.text_guest = "" 
