@@ -20,7 +20,7 @@ CSV_FILE_GUESTS = Path(__file__).resolve().parent.parent/"Data"/"guests.csv"
 CSV_FILE_SPENDING =Path(__file__).resolve().parent.parent/"Data"/"spending.csv"
 
 
-class Edit_window_class(ctk.CTk):
+class Edit_window_class(ctk.CTk):#Теперь тут Edit главный
     
     def __init__(self):
         super().__init__()
