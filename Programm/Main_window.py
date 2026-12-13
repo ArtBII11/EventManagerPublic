@@ -14,10 +14,10 @@ from Tabs.GuestsTab import Tab3 as GuestsTab
 from Tabs.MainTab import Tab1 as MainTab
 from Tabs.MembersTab import Tab2 as MembersTab
 
-
-CSV_FILE_MEMBERS =Path(__file__).resolve().parent.parent/"Data"/"members.csv"
-CSV_FILE_GUESTS = Path(__file__).resolve().parent.parent/"Data"/"guests.csv"
-CSV_FILE_SPENDING =Path(__file__).resolve().parent.parent/"Data"/"spending.csv"
+BASE_DIR = Path(sys.executable).parent
+CSV_FILE_MEMBERS =BASE_DIR/"Data"/"members.csv"
+CSV_FILE_GUESTS = BASE_DIR/"Data"/"guests.csv"
+CSV_FILE_SPENDING =BASE_DIR/"Data"/"spending.csv"
 
 
 class Edit_window_class(ctk.CTk):#Теперь тут Edit главный
