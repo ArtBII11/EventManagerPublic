@@ -25,12 +25,6 @@ class Tab1:
         self.entry_name.grid(column=1,row=0,sticky="ew",ipady=10,pady=20,padx=(0,15),columnspan=3)
 
         self.entry_name.bind("<KeyRelease>", lambda event: self.update_action())
-        # self.frame_DataTime = ctk.CTkFrame(self)
-        # self.frame_DataTime.grid(column=1,row=1,sticky="ns",pady=(60,60),padx=0,columnspan=2) # <<--- Фрейм соединяющий дату и время
-        
-        # self.frame_DataTime.grid_rowconfigure(0,weight=0)
-        # self.frame_DataTime.grid_rowconfigure(1,weight=1) # <<--- Настройка фрейма соединяющий дату и время
-        # self.frame_DataTime.grid_rowconfigure(2,weight=0)
         
         
 
@@ -100,9 +94,3 @@ class Tab1:
     def get_name(self):
         name = self.entry_name.get()
         return name
-
-        # self.entry_time = ctk.CTkEntry(self,placeholder_text="Время...")
-        # self.entry_time.grid(column=0,row=1,pady=5,ipady=5,sticky="nw",padx=10)
-        
-        # self.entry_data = ctk.CTkEntry(self,placeholder_text="Дата...")
-        # self.entry_data.grid(column=0,row=2,pady=5,ipady=5,sticky="sw",padx=10)

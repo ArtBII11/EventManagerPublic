@@ -9,7 +9,6 @@ from Table_class import Table
 from Filling_window import Enter_win
 from Actions import *
 
-# from Tabs import Tab1, Tab2, Tab3, Tab4
 from Tabs.BudgetTab import Tab4 as BudgetTab
 from Tabs.GuestsTab import Tab3 as GuestsTab
 from Tabs.MainTab import Tab1 as MainTab
@@ -63,7 +62,7 @@ class Edit_window_class(ctk.CTk):
 
         self.TextStatus = ctk.CTkLabel(self.FrameStatus ,corner_radius=8, border_width=2)
         self.TextStatus.pack(side="left",padx=(10,5),pady=10)
-        
+
         self.btn_send = ctk.CTkButton(
             self.FrameStatus, text="Разослать всем пользователям", command=lambda: send_emails(self,self.widtab1,self.widtab2,self.widtab3),font=("Arial", 12, "bold"))
         self.btn_send.pack(side="right",padx=(5,10),pady=10)
@@ -93,7 +92,6 @@ class Edit_window_class(ctk.CTk):
 
         
         if (guests and not guests_form) and (members and not members_form):
-            print("Нет шаблона гостей!")
             self.TextStatus.configure(text="! Нет шаблона для списков гостей и участников !",fg_color="#91742B",border_color="#FFC800")
             self.btn_send.configure(state="normal")
             return
@@ -119,9 +117,8 @@ class Edit_window_class(ctk.CTk):
 
     def load_data_from_csv(self,csv_file):
         if not os.path.exists(csv_file):
-            print("Нет CSV файла!")
             return
-            # self.create_test_csv(csv_file)
+
 
         data = []
         try:
@@ -137,31 +134,6 @@ class Edit_window_class(ctk.CTk):
                 "Ошибка", f"Не удалось прочитать файл {csv_file}:\n{e}"
             )
         return data
-
-
-    # def create_test_csv(self,csv_file): #                  <-- Функция находится в доработке
-    #     """Создает тестовый файл, если его не существует."""
-    #     if csv_file == CSV_FILE_MEETTINGS:
-    #         test_data = [
-    #             ["id", "name", "email", "role"],
-    #             ["1", "Алексей", "", "Админ"],  
-    #         ]
-    #     elif csv_file == CSV_FILE_MEMBERS:
-    #         test_data = [
-    #                 ["name_of_meet", "date", "time"],
-    #                 ["Met", "02.04.26", "02.04.26"],  
-    #                 ["et2", "02.04.26", "02.04.26"],
-    #                 ["IRL", "02.04.26", "02.04.26"],
-    #             ]
-    #     elif csv_file == CSV_FILE_GUESTS:
-    #         test_data = [
-    #                     ["id", "name", "email"],
-    #                     ["1", "Артём Бируля", ""],  
-    #                 ]
-    #     with open(csv_file, mode="w", encoding="utf-8-sig", newline="") as f:
-    #         writer = csv.writer(f, delimiter=";")
-    #         writer.writerows(test_data)
-
 
 root = Edit_window_class()
 root.mainloop()

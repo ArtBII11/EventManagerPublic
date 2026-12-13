@@ -42,7 +42,6 @@ class Tab4:
         "Список трат",
         self.fill_rows,
         self.update_action)
-        print(self.tree_of_spending)
 
            
         self.tree_of_spending.grid(row=2,column=0,columnspan=2,sticky="ew")

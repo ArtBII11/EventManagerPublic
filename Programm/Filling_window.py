@@ -1,10 +1,6 @@
 import customtkinter as ctk
 from tkinter import messagebox
 class Enter_win(ctk.CTkToplevel):
-    #,clicked_id
-    #,on_save=None
-    #self.clicked_id=clicked_id
-    #self.on_save = on_save
     def __init__(self,master,tree,text,data=None):
             
             super().__init__(master)
@@ -45,15 +41,6 @@ class Enter_win(ctk.CTkToplevel):
             self.grid_rowconfigure(2, weight=1)
 
             frame_entry.grid(column=1,row=1)
-
-            # frame_entry.grid_columnconfigure(0, weight=1) 
-            # frame_entry.grid_columnconfigure(1, weight=1) 
-            # frame_entry.grid_columnconfigure(2, weight=1) 
-            # frame_entry.grid_rowconfigure(0,weight=1) 
-            # frame_entry.grid_rowconfigure(1,weight=1) 
-            # frame_entry.grid_rowconfigure(2,weight=1) 
-            # frame_entry.grid_rowconfigure(3,weight=1) 
-            # frame_entry.grid_rowconfigure(4,weight=1) 
 
             self.entries = []
 
@@ -97,7 +84,6 @@ class Enter_win(ctk.CTkToplevel):
         for i, head in enumerate(self.headers):
             val = values[i].strip()
             head_lower = head.lower()
-            print(head_lower)
 
             if head_lower=="стоимость траты":
                  if val:

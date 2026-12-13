@@ -12,7 +12,7 @@ import mimetypes
 import time, random
 
 from Filling_window import Enter_win
-# from Edit_window import Edit_window_class
+
 
 
 
@@ -73,16 +73,6 @@ def send_emails(window,Tab1,Tab2,Tab3):
 
 
     all_errors = []    
-
-    # if not all_items_members:
-    #     messagebox.showwarning("Внимание", "Список участников пуст!")
-    #     return
-    # elif not all_items_guests:
-    #     messagebox.showwarning("Внимание", "Список гостей пуст!")
-    #     return
-    # elif not all_items_guests and not all_items_members:
-    #     messagebox.showwarning("Внимание", "Все списки гостей и участников пустые!")
-    #     return
 
     sent_count = 0
 
@@ -162,11 +152,9 @@ def send_emails(window,Tab1,Tab2,Tab3):
                 server.send_message(msg)
                 time.sleep(random.uniform(2, 5))
 
-            print(f"Письмо для {user_name} успешно отправлено!")
             sent_count += 1  
             
         except Exception as error:
-            print(f"Произошла ошибка при отправке на {user_email}: {error}")
             all_errors.append((user_email,error))
 
         
@@ -220,7 +208,6 @@ def attach_files(button):
             ctype = 'application/octet-stream' 
         types = ctype.split('/', 1)
         Send_files.types_m = types
-        print(Send_files.types_m)
 
         with open(file_path, 'rb') as fp: # Открываем файл и сохраням его в бинарном виде для отправки!!1
             file_data = fp.read()
@@ -283,13 +270,11 @@ def form_file_doc(id_button,action=None,button=None):
                     f"Не удалось прочитать файл \n Ошибка: {e}",
                 )
     if action:
-        print("ДААА")
         action()
 
 
 def fill_rows(window,tree_class=None,event=None):
             if event == None:
-                print(tree_class)
                 tree = tree_class
 
                 win = Enter_win(window,tree,"Создание")

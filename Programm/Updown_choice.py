@@ -25,7 +25,6 @@ class Up_down(ctk.CTkFrame):
 
         self.Lable = ctk.CTkLabel(self.Frame,font=("Arial",25))
         self.Lable.grid(column=0,row=1,pady=10)
-        print(self.list_v[0])
         self.Lable.configure(text=str(self.list_v[0]))
 
 

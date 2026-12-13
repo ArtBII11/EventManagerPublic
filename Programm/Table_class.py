@@ -63,17 +63,6 @@ class Table(ctk.CTkFrame):
         self.theme = ctk.get_appearance_mode()
 
     def load_data_from_csv(self,csv_file):
-        # if not os.path.exists(csv_file):
-        #     return
-        #     # messagebox.showinfo(
-        #     #             f"Не найден файл {csv_file}", "Заменить файл шаблоном?"
-        #     #         )
-        #     # answer = messagebox.askyesno(f"Не найден файл {csv_file}", "Заменить файл шаблоном?")
-        #     # if answer:
-        #     #     pass
-        #     # else:
-        #     #     pass
-
         data = []
 
         try:
@@ -100,27 +89,6 @@ class Table(ctk.CTkFrame):
     def TreeviewSelect(self,action):
         self.tree.bind("<Double-1>",action)
 
-    # def create_test_file(self,csv_file):
-    #     if csv_file == CSV_FILE_MEETTINGS:
-    #         est_data = [
-    #             ["id", "name", "email", "role"],
-    #             ["1", "Алексей", "", "Админ"],  
-    #             ]
-    #     elif csv_file == CSV_FILE_MEMBERS:
-    #         test_data = [
-    #                     ["name_of_meet", "date", "time"],
-    #                     ["Met", "02.04.26", "02.04.26"],  
-    #                     ["et2", "02.04.26", "02.04.26"],
-    #                     ["IRL", "02.04.26", "02.04.26"],
-    #                 ]
-    #     elif csv_file == CSV_FILE_GUESTS:
-    #         test_data = [
-    #                         ["id", "name", "email"],
-    #                         ["1", "Артём Бируля", ""],  
-    #                     ]
-    #     with open(csv_file, mode="w", encoding="utf-8-sig", newline="") as f:
-    #         writer = csv.writer(f, delimiter=";")
-    #         writer.writerows(test_data)
 
     
     def change_theme(self):
@@ -145,25 +113,6 @@ class Table(ctk.CTkFrame):
                 background=[('active', "#2285d2")]     
             )
             style.map("Sc")
-        else:
-            style = ttk.Style()
-            style.theme_use("clam")
-
-            style.configure("Treeview",
-                background="#2b2b2b",      
-                foreground="#ffffff",      
-                fieldbackground="#2b2b2b",
-                rowheight=25,
-                borderwidth=0)
-            style.configure("Treeview.Heading",
-                background="#1f1f1f",      
-                foreground="#ffffff",
-                relief="flat"
-            )
-            style.map("Treeview", 
-                background=[('selected', "#246391")])
-            style.map("Treeview.Heading", 
-                background=[('active', "#2285d2")])
 
     def save_row(self):
         if self.ac_creat:
