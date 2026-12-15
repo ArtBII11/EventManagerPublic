@@ -14,11 +14,18 @@ import time, random
 from Filling_window import Enter_win
 
 
-
-BASE_DIR = Path(sys.executable).parent
-SETTINGS_FILE =BASE_DIR/".vscode"/"settings.json"
+BASE_DIR = Path(__file__).resolve().parent.parent
+#BASE_DIR = Path(sys.executable).parent
+SETTINGS_FILE =BASE_DIR/"Settings"/"settings.json"
 ERROR_FOLDER = BASE_DIR/"Errors"
 #Path(__file__).resolve().parent.parent
+
+if not os.path.exists(BASE_DIR/"Settings"):
+    os.makedirs(BASE_DIR/"Settings")
+
+if not os.path.exists(SETTINGS_FILE):
+    with open(SETTINGS_FILE,"w",encoding="utf-8-") as json_file:
+        json.dump({"email":"","app_password":""},json_file,ensure_ascii=False,indent=2)
 
 if not os.path.exists(ERROR_FOLDER):
     os.makedirs(ERROR_FOLDER)
@@ -55,12 +62,17 @@ def load_settings():
 
 
 
-def send_emails(window,Tab1,Tab2,Tab3):
+def send_emails(window,Tab1,Tab2,Tab3,Tab4):
+    settings = load_settings()
+
+    if settings == {"email": "", "app_password": ""}:
+        return
+        
     window.Progress_sent.configure(progress_color="#207434")
     window.Progress_sent.set(0)
     window.update()
     
-    window.Progress_sent.set(0)
+
     text_member = Send_files.text_member
     text_guest = Send_files.text_guest
 
@@ -68,13 +80,19 @@ def send_emails(window,Tab1,Tab2,Tab3):
     entry_time = Tab1.get_time()
     entry_data = Tab1.get_data()
 
+
+    
+
     tree_of_members = Tab2.get_table_members().tree
     tree_of_guest = Tab3.get_table_guests().tree
-
+    tree_of_budget = Tab4.get_table_budget().tree
 
     all_items_members = tree_of_members.get_children()
     all_items_guests = tree_of_guest.get_children()
+    all_items_spend = tree_of_budget.get_children()
 
+
+  
 
     all_errors = []    
 
@@ -88,7 +106,7 @@ def send_emails(window,Tab1,Tab2,Tab3):
         all_items.append((item,"guest",tree_of_guest))
 
     
-    for index,(item,role,tree) in enumerate(all_items):
+    for index,(item,type,tree) in enumerate(all_items):
         values = tree.item(item, "values")
         if len(values)<2:
             continue
@@ -96,38 +114,67 @@ def send_emails(window,Tab1,Tab2,Tab3):
 
         user_name = values[0]
         user_email = values[1]
+        
 
-        if role == "member":
+        if type == "member":
             current_text = text_member
             sub_prex = "участник"
-        elif role == "guest":
+            role = values[2]
+
+        elif type == "guest":
             current_text = text_guest
             sub_prex = "гость"
 
 
 
-        settings = load_settings()
+        
 
         SENDER = settings["email"]
         PASSWORD = settings["app_password"]  
         RECIPIENT = user_email
 
 
+        
+
+
+        if type=="member":
+            check=check_respon(tree_of_budget,user_name)
+            if not(check==None):
+                custom_text = current_text.format(
+                    user_name = user_name,
+                    meet_name = entry_name,
+                    meet_time = entry_time,
+                    meet_date = entry_data,
+                    role = role,
+                    good_name = check[0],
+                    price = check[1]
+                )
+            else:
+                custom_text = current_text.format(
+                    user_name = user_name,
+                    meet_name = entry_name,
+                    meet_time = entry_time,
+                    meet_date = entry_data,
+                    role = role
+                                )
+
+
         custom_text = current_text.format(
-            username = user_name,
-            meet_name = entry_name,
-            meet_time = entry_time,
-            meet_date = entry_data
-
-        )
-        
-        
+                            user_name = user_name,
+                            meet_name = entry_name,
+                            meet_time = entry_time,
+                            meet_date = entry_data,
+                        )
+    
         # Создание письма
-
-
         
-        if current_text == None:
+        if current_text == "" or current_text == None:
             content= f"Здравствуйте, {user_name}! Вы наш {sub_prex} данного мероприятия! \n Дата проведения мероприятия: {entry_data} \n Время начала его: {entry_time}."
+            if sub_prex == "участник":
+                content+=f"\n Ваша роль:{role}"
+                check=check_respon(tree_of_budget,user_name)
+                if not(check==None):
+                    content+=f"\n Вы являетесь ответственным за товар {check[0]}, поэтому вы должны выделить {check[1]} средств для него. "    
         else:
             content = custom_text
 
@@ -175,13 +222,28 @@ def send_emails(window,Tab1,Tab2,Tab3):
                 for email, error in all_errors:
                     f.write(f"{email}: {error}\n")
             open_file(error_path)
-        window.Progress_sent.configure(progress_color="#2b2b2b")
+        window.Progress_sent.configure(progress_color=("#ffffff","#2b2b2b"))
         
     if sent_count > 0:
         messagebox.showinfo(
             "Рассылка завершена",
             f"Успешно отправлено писем: {sent_count}.",)
-        window.Progress_sent.configure(progress_color="#2b2b2b")
+        window.Progress_sent.configure(progress_color=("#ffffff","#2b2b2b"))
+
+
+def check_respon(tree,user_name):
+    all_items_spend = tree.get_children()
+    for item in all_items_spend:
+            values = tree.item(item, "values")
+            print(values)
+            responsible = str(values[2]).strip()
+            price = int(values[1])
+            name_stuff = str(values[0]).strip()
+            if responsible.lower() == user_name.lower():
+                print(name_stuff,price)
+                return name_stuff,price
+            else:
+                return None
 
 
 def open_file(path):
@@ -217,8 +279,6 @@ def attach_files(button):
             file_data = fp.read()
             Send_files.attached_file_member = file_data # Куда мы сохраняем
         button.configure(text=f"Файл {name} прикреплён")
-
-    
 
 
 def form_file_doc(id_button,action=None,button=None):
@@ -300,9 +360,10 @@ def fill_rows(window,tree_class=None,event=None):
 
                     win = Enter_win(window,tree_class,"Изменение",row_values)
                     window.wait_window(win)
-
+#win.result,clicked_id
                     if win.result:
                         tree_w.master.save_row(win.result,clicked_id)
+                        return
                 else:
                     return
 

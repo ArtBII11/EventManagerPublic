@@ -40,7 +40,7 @@ class Tab1:
         self.Lable_o = ctk.CTkLabel(self.Time_Frame,text=":",font=("Arial",25))
         self.Lable_o.grid(column=1,row=1)
      
-        self.TimeHour = Up_down(self.Time_Frame,[f"{h:02d}" for h in range(0,13)])
+        self.TimeHour = Up_down(self.Time_Frame,[f"{h:02d}" for h in range(0,25)])
         self.TimeHour.grid(column=0,row=1)
 
         self.TimeMin = Up_down(self.Time_Frame,[f"{m:02d}" for m in range(0,60)])
@@ -65,19 +65,19 @@ class Tab1:
 
         current_year = datetime.now().year  
 
-        self.YearBox = ctk.CTkComboBox(self.Data_Frame,values=[str(y) for y in range(current_year, current_year + 11)])
+        self.YearBox = ctk.CTkComboBox(self.Data_Frame,values=[str(y) for y in range(current_year, current_year + 11)],state="readonly")
         self.YearBox.grid(column=1,row=0)
 
         self.LableYear = ctk.CTkLabel(self.Data_Frame,text="Год:")
         self.LableYear.grid(column=0,row=0)
 
-        self.MonthBox = ctk.CTkComboBox(self.Data_Frame,values=[f"{d:02d}" for d in range(1, 13)])# Это специальный for при котором если символ в типе deciminal , если d<9 ,то 09
+        self.MonthBox = ctk.CTkComboBox(self.Data_Frame,values=[f"{d:02d}" for d in range(1, 13)],state="readonly")# Это специальный for при котором если символ в типе deciminal , если d<9 ,то 09
         self.MonthBox.grid(column=1,row=1)
 
         self.LableMonth = ctk.CTkLabel(self.Data_Frame,text="Месяц:")
         self.LableMonth.grid(column=0,row=1)
 
-        self.DayBox = ctk.CTkComboBox(self.Data_Frame,values= [f"{d:02d}" for d in range(1, 32)])
+        self.DayBox = ctk.CTkComboBox(self.Data_Frame,values= [f"{d:02d}" for d in range(1, 32)],state="readonly")
         self.DayBox.grid(column=1,row=2)
 
         self.LableDay = ctk.CTkLabel(self.Data_Frame,text="День:")

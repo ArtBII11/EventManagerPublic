@@ -42,7 +42,7 @@ class Table(ctk.CTkFrame):
 
         self.button_c = ctk.CTkButton(self.frame_but,text="➕ Создать",)
 
-        self.button_c.configure(command=self.save_row)
+        self.button_c.configure(command=lambda:self.ac_creat(self.master,self))
 
         self.button_c.grid(column=0,row=0)
 
@@ -92,8 +92,9 @@ class Table(ctk.CTkFrame):
 
     
     def change_theme(self):
+        style = ttk.Style()
         if self.theme == "Dark":
-            style = ttk.Style()
+            
             style.theme_use("clam")
 
             style.configure("Treeview",
@@ -113,12 +114,34 @@ class Table(ctk.CTkFrame):
                 background=[('active', "#2285d2")]     
             )
             style.map("Sc")
+        else:
+            style.configure("Treeview",
+                background="#ffffff",
+                foreground="#1a1a1a",
+                fieldbackground="#ffffff",
+                rowheight=25,
+                borderwidth=0,
+                font=("Arial", 11)
+            )
+            style.configure("Treeview.Heading",
+                background="#e0e0e0",
+                foreground="#1a1a1a",
+                relief="flat",
+                font=("Arial", 11, "bold")
+            )
+            style.map("Treeview",
+                background=[('selected', "#3a8ee6")],
+                foreground=[('selected', "#ffffff")]
+            )
+            style.map("Treeview.Heading",
+                background=[('active', "#c8c8c8")]
+            )
 
-    def save_row(self):
-        if self.ac_creat:
-            self.ac_creat(self.master,self)
-        if self.update_action:
-            self.update_action()
+    def save_row(self,values,item):
+        # ,values,item
+        self.tree.item(item=item,value=values)
+        self.save_to_csv()
+        self.update_action()
         
         
     def save_to_csv(self):

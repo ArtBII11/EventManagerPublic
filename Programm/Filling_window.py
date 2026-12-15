@@ -102,9 +102,6 @@ class Enter_win(ctk.CTkToplevel):
                         messagebox.showerror("Ошибка ввода",f"Поле '{head}' должно содержать '@' и оканчиваться на один из доменов: {domains_str}",parent=self,)
                         return
 
-        
-        
-
         self.result = values
         self.destroy()
         

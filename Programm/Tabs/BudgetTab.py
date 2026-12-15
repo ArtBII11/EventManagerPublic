@@ -61,3 +61,5 @@ class Tab4:
 
     def get_budget(self):
         return self.frame_budget_all, self.entry_limit
+    def get_table_budget(self):
+        return self.tree_of_spending

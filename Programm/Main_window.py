@@ -14,20 +14,34 @@ from Tabs.GuestsTab import Tab3 as GuestsTab
 from Tabs.MainTab import Tab1 as MainTab
 from Tabs.MembersTab import Tab2 as MembersTab
 
-BASE_DIR = Path(sys.executable).parent
-CSV_FILE_MEMBERS =BASE_DIR/"Data"/"members.csv"
-CSV_FILE_GUESTS = BASE_DIR/"Data"/"guests.csv"
-CSV_FILE_SPENDING =BASE_DIR/"Data"/"spending.csv"
+#BASE_DIR = Path(sys.executable).parent
+BASE_DIR=Path(__file__).resolve().parent.parent 
+CSV_FILE_MEMBERS =BASE_DIR / "Data" / "members.csv"
+CSV_FILE_GUESTS = BASE_DIR / "Data" / "guests.csv"
+CSV_FILE_SPENDING =BASE_DIR / "Data" / "spending.csv"
+
+if not os.path.exists(BASE_DIR/ "Data"):
+    os.makedirs(BASE_DIR/ "Data")
+
+def create_csv(path,headers):
+    if not os.path.exists(path):
+        with open (path,"w",encoding="utf-8-sig",newline="") as csv_file:
+            writer = csv.writer(csv_file,delimiter=";")
+            writer.writerow(headers)
+
+create_csv(CSV_FILE_MEMBERS,("name", "email","role"))
+create_csv(CSV_FILE_GUESTS,("name", "email"))
+create_csv(CSV_FILE_SPENDING,("name","cost","ry"))
 
 
 class Edit_window_class(ctk.CTk):#Теперь тут Edit главный
     
     def __init__(self):
+
         super().__init__()
         self.title("Event manager")
         self.geometry("730x500")
         self.resizable(False,False)
-   
         self.tabedit =ctk.CTkTabview(self)
 
         self.tabedit.add("Главная")
@@ -39,7 +53,7 @@ class Edit_window_class(ctk.CTk):#Теперь тут Edit главный
 
         self.widtab1 = MainTab(self.tabedit.tab("Главная"),self.update_status)
 
-        self.widtab2 = MembersTab(self.tabedit.tab("Участники"),CSV_FILE_MEMBERS,fill_rows,form_file_doc,attach_files,self.update_status)
+        self.widtab2 = MembersTab(self.tabedit.tab("Участники"),CSV_FILE_MEMBERS,fill_rows,form_file_doc,attach_files,self.update_status,self.remove_)
 
         self.widtab3 = GuestsTab(self.tabedit.tab("Гости"),CSV_FILE_GUESTS,fill_rows,form_file_doc,self.update_status)
 
@@ -53,8 +67,8 @@ class Edit_window_class(ctk.CTk):#Теперь тут Edit главный
 
 
         self.Progress_sent = ctk.CTkProgressBar(self.FrameStatus,height=20,
-                                                progress_color="#2b2b2b",
-                                                bg_color="#2b2b2b",
+                                                progress_color=("#e0e0e0","#2b2b2b"),
+                                                bg_color=("#e0e0e0","#2b2b2b"),
                                                 corner_radius=10,
                                                 width=300)
         self.Progress_sent.set(1)
@@ -64,7 +78,7 @@ class Edit_window_class(ctk.CTk):#Теперь тут Edit главный
         self.TextStatus.pack(side="left",padx=(10,5),pady=10)
 
         self.btn_send = ctk.CTkButton(
-            self.FrameStatus, text="Разослать всем пользователям", command=lambda: send_emails(self,self.widtab1,self.widtab2,self.widtab3),font=("Arial", 12, "bold"))
+            self.FrameStatus, text="Разослать всем пользователям", command=lambda: send_emails(self,self.widtab1,self.widtab2,self.widtab3,self.widtab4),font=("Arial", 12, "bold"))
         self.btn_send.pack(side="right",padx=(5,10),pady=10)
 
 
@@ -82,29 +96,29 @@ class Edit_window_class(ctk.CTk):#Теперь тут Edit главный
         members_form = Send_files.text_member
 
         if not name_met:
-            self.TextStatus.configure(text="! Заполни название мероприятия !",fg_color="#912B2B",border_color="#FF0000")
+            self.TextStatus.configure(text="! Заполни название мероприятия !",fg_color=("#C81E1E","#912B2B"),border_color="#FF0000")
             self.btn_send.configure(state="disabled")
             return
         elif not guests and not members:
-            self.TextStatus.configure(text="! Не заполнены списки гостей и участников !",fg_color="#912B2B",border_color="#FF0000")
+            self.TextStatus.configure(text="! Не заполнены списки гостей и участников !",fg_color=("#C81E1E","#912B2B"),border_color="#FF0000")
             self.btn_send.configure(state="disabled")
             return
 
         
         if (guests and not guests_form) and (members and not members_form):
-            self.TextStatus.configure(text="! Нет шаблона для списков гостей и участников !",fg_color="#91742B",border_color="#FFC800")
+            self.TextStatus.configure(text="! Нет шаблона для списков гостей и участников !",fg_color=("#D6A018","#91742B"),border_color="#FFC800")
             self.btn_send.configure(state="normal")
             return
         elif members and not members_form:
-            self.TextStatus.configure(text="! Нет шаблона для списка участников !",fg_color="#91742B",border_color="#FFC800")
+            self.TextStatus.configure(text="! Нет шаблона для списка участников !",fg_color=("#D6A018","#91742B"),border_color="#FFC800")
             self.btn_send.configure(state="normal")
             return
         elif guests and not guests_form:
-            self.TextStatus.configure(text="! Нет шаблона для списка гостей !",fg_color="#91742B",border_color="#FFC800")
+            self.TextStatus.configure(text="! Нет шаблона для списка гостей !",fg_color=("#D6A018","#91742B"),border_color="#FFC800")
             self.btn_send.configure(state="normal")
             return
         
-        self.TextStatus.configure(text="Всё готово к отправке",fg_color="#2B913A",border_color="#00FF48")
+        self.TextStatus.configure(text="Всё готово к отправке",fg_color=("#1BCA35","#2B913A"),border_color="#00FF48")
         self.btn_send.configure(state="normal")
 
         
